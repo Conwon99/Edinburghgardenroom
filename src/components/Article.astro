@@ -1,0 +1,18 @@
+---
+import Photo from "./Photo.astro";
+interface Props { blocks: any[]; midPic?: string; midAt?: number }
+const { blocks, midPic, midAt = 1 } = Astro.props;
+---
+<article class="prose">
+  {blocks.map((b: any, i: number) => (
+    <>
+      {b.h && <h2>{b.h}</h2>}
+      {(b.p ?? []).map((x: string) => <p set:html={x} />)}
+      {b.li && <ul>{b.li.map((x: string) => <li set:html={x} />)}</ul>}
+      {b.ol && <ol>{b.ol.map((x: string) => <li set:html={x} />)}</ol>}
+      {b.table && <table class="tbl"><thead><tr>{b.table[0].map((c: string) => <th>{c}</th>)}</tr></thead><tbody>{b.table.slice(1).map((row: string[]) => <tr>{row.map((c: string) => <td set:html={c} />)}</tr>)}</tbody></table>}
+      {b.callout && <p class="callout" set:html={b.callout} />}
+      {midPic && i === midAt && <figure><Photo n={midPic} sizes="(min-width: 1000px) 740px, 100vw" /></figure>}
+    </>
+  ))}
+</article>

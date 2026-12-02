@@ -1,0 +1,110 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import Article from "../components/Article.astro";
+import Sections from "../components/Sections.astro";
+import Contact from "../components/Contact.astro";
+import Photo from "../components/Photo.astro";
+import Btn from "../components/Btn.astro";
+import { cfg, svcs, biz, r, faqLd } from "../lib/cfg";
+export function getStaticPaths() {
+  const out: any[] = [];
+  for (const s of (cfg.services as any[])) out.push({ params: { path: s.path.replace(/^\/|\/$/g, "") }, props: { kind: "service", d: s } });
+  for (const p of (cfg.pages as any[])) out.push({ params: { path: p.path.replace(/^\/|\/$/g, "") }, props: { kind: p.type, d: p } });
+  return out;
+}
+const { kind, d } = Astro.props as { kind: string; d: any };
+const home = { name: "Home", url: "/" };
+const crumbs = [home, ...(d.parent ? [d.parent] : []), { name: d.crumb ?? d.name ?? d.h1, url: d.path }];
+let ld: any[] = [];
+if (kind === "service") ld = [
+  { "@context": "https://schema.org", "@type": "Service", name: d.name, serviceType: d.name, description: d.desc, url: `${biz.url}${d.path}`, provider: { "@id": `${biz.url}/#business` }, areaServed: cfg.areaServed.map((a: any) => ({ "@type": a.t, name: a.n })) },
+  faqLd(d.qa),
+];
+if (kind === "faq") ld = [faqLd(cfg.faqs)];
+if (d.qa && kind !== "service") ld.push(faqLd(d.qa));
+const others = svcs.filter((o) => o.path !== d.path);
+const guides = (cfg.guides as string[][]).filter(([, k]) => r(k) !== d.path).map(([l, k]) => [l, r(k)]);
+const S = cfg.svcPage;
+---
+<Base title={d.title} desc={d.desc} crumbs={crumbs} ld={ld} noindex={kind === "privacy"} preload={d.pic ? cfg.pics[d.pic].f : undefined} preloadSizes="(min-width: 1280px) 1240px, 100vw">
+  {kind !== "contact" && <PageHead h1={d.h1} lead={d.intro} crumbs={crumbs} n={d.pic} good={d.good} />}
+  {kind === "service" && (
+    <>
+      <section class="sec">
+        <div class="wrap art">
+          <div>
+            <Article blocks={d.blocks} midPic={d.mid} />
+            {d.callout && <p class="callout" set:html={d.callout} />}
+            <h2 class="qah">{S.qaH}</h2>
+            <div class="qa">{d.qa.map((f: any) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+          </div>
+          <aside class="aside">
+            <div class="panel dk"><h3>{S.inclH}</h3><ul>{d.incl.map((x: string) => <li>{x}</li>)}</ul><Btn href="#quote" label={S.btn} full /></div>
+            <div class="panel"><h3>{S.othersH}</h3><ul>{others.map((o) => <li><a href={o.path}>{o.name}</a></li>)}</ul></div>
+            <div class="panel"><h3>{S.guidesH}</h3><ul>{guides.map(([l, u]) => <li><a href={u}>{l}</a></li>)}</ul></div>
+          </aside>
+        </div>
+      </section>
+      <Contact where={d.slug} />
+    </>
+  )}
+  {kind === "article" && (
+    <>
+      <section class="sec">
+        <div class="wrap art">
+          <div><Article blocks={d.blocks} midPic={d.mid} />{d.qa && <><h2 class="qah">{S.qaH}</h2><div class="qa">{d.qa.map((f: any) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></>}</div>
+          <aside class="aside">
+            <div class="panel dk"><h3>{d.panelH ?? S.inclH}</h3><ul>{(d.panel ?? cfg.defaultPanel).map((x: string) => <li>{x}</li>)}</ul><Btn href="#quote" label={S.btn} full /></div>
+            <div class="panel"><h3>{S.othersH}</h3><ul>{svcs.map((o) => <li><a href={o.path}>{o.name}</a></li>)}</ul></div>
+            <div class="panel"><h3>{S.guidesH}</h3><ul>{guides.map(([l, u]) => <li><a href={u}>{l}</a></li>)}</ul></div>
+          </aside>
+        </div>
+      </section>
+      {d.sections && <Sections list={d.sections} where={d.key} />}
+      <Contact where={d.key} />
+    </>
+  )}
+  {kind === "areas" && (
+    <>
+      <section class="sec">
+        <div class="wrap narrow prose">{d.ps.map((p: string) => <p set:html={p} />)}</div>
+        <div class="wrap"><div class="cover big">{cfg.areas.map((a: any) => <div><p class="c">{a.council}</p><h2 class="h3">{a.name}</h2><p>{a.note}</p><p class="t">{a.towns.join(" · ")}</p></div>)}</div></div>
+        <div class="wrap narrow prose">{d.after.map((p: string) => <p set:html={p} />)}</div>
+      </section>
+      <Contact where="areas" />
+    </>
+  )}
+  {kind === "projects" && (
+    <>
+      <section class="sec">
+        <div class="wrap">
+          {d.ps && <div class="narrow prose" style="margin-bottom:2.5rem">{d.ps.map((p: string) => <p set:html={p} />)}</div>}
+          <h2 class="sr">{d.listH}</h2>
+          <div class="pgrid">{d.items.map((x: any) => <figure class="pj"><Photo n={x.pic} sizes="(min-width: 1000px) 50vw, 100vw" /><figcaption><h3>{x.h}</h3><p>{x.p}</p>{x.url && <a href={x.url}>{x.link}</a>}</figcaption></figure>)}</div>
+        </div>
+      </section>
+      <Contact where="projects" />
+    </>
+  )}
+  {kind === "faq" && (
+    <>
+      <section class="sec">
+        <div class="wrap narrow">
+          {d.groups.map((g: any) => <><h2 class="fgh">{g.h}</h2><div class="qa">{cfg.faqs.filter((f: any) => f.g === g.k).map((f: any) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div></>)}
+        </div>
+      </section>
+      <Contact where="faq" />
+    </>
+  )}
+  {kind === "contact" && (
+    <>
+      <section class="phead slim"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{d.crumb}</span></nav><h1>{d.h1}</h1><p class="lead">{d.intro}</p></div></section>
+      <Contact where="contact" formFirst />
+      <section class="sec"><div class="wrap narrow prose">{d.ps.map((p: string) => <p set:html={p} />)}</div></section>
+    </>
+  )}
+  {kind === "privacy" && (
+    <section class="sec"><div class="wrap narrow prose"><Article blocks={d.blocks} /></div></section>
+  )}
+</Base>

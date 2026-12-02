@@ -1,0 +1,165 @@
+---
+import Btn from "./Btn.astro";
+import Photo from "./Photo.astro";
+import Icon from "./Icon.astro";
+import Contact from "./Contact.astro";
+import { cfg, svcs, r } from "../lib/cfg";
+interface Props { list: any[]; where?: string }
+const { list, where = "home" } = Astro.props;
+const nums = cfg.layout.eyebrowNums;
+let n = 0;
+const eb = (t: string) => { n++; return nums ? `<b>${String(n).padStart(2, "0")}</b> ${t}` : t; };
+const tick = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>';
+const link = (v: string) => (v.startsWith("/") || v.startsWith("#") ? v : r(v));
+const faqs = cfg.faqs;
+const bgs = cfg.layout.bgs as string[];
+let bi = 0;
+const bg = (fixed?: string) => fixed ?? bgs[bi++ % bgs.length];
+---
+{list.map((s) => {
+  if (s.t === "figs") return (
+    <section class="figs" aria-label="Key facts"><div class="wrap">{s.items.map(([a, b]: string[]) => <div><strong>{a}</strong><span>{b}</span></div>)}</div></section>
+  );
+  if (s.t === "about") return (
+    <section class:list={["sec", bg(s.bg)]}>
+      <div class:list={["wrap about", { flip: s.flip }]}>
+        <div class:list={["aimg", { stack: s.pics.length > 1 }]}>{s.pics.map((p: string, i: number) => <Photo n={p} class={i ? "b" : undefined} sizes={i ? "(min-width: 960px) 25vw, 55vw" : "(min-width: 960px) 45vw, 100vw"} />)}</div>
+        <div>
+          <p class="eyebrow" set:html={eb(s.eyebrow)} />
+          <h2>{s.h}</h2>
+          {s.lead && <p class="lead">{s.lead}</p>}
+          {s.ps.map((p: string) => <p>{p}</p>)}
+          {s.points && <ul class="points">{s.points.map((p: string) => <li><Fragment set:html={tick} /><span>{p}</span></li>)}</ul>}
+          {s.btn && <Btn href={link(s.btn[1])} label={s.btn[0]} variant="line" />}
+        </div>
+      </div>
+    </section>
+  );
+  if (s.t === "svclist") return (
+    <section class:list={["sec", bg(s.bg)]}>
+      <div class="wrap">
+        <div class="split-head"><div><p class="eyebrow" set:html={eb(s.eyebrow)} /><h2>{s.h}</h2></div><p class="lead">{s.lead}</p></div>
+        {s.style === "rows" && <div class="rows">{svcs.slice(0, s.count ?? 99).map((x, i) => <a href={x.path}><span class="n">{String(i + 1).padStart(2, "0")}</span><h3>{x.name}</h3><p>{x.short}</p><span class="go" aria-hidden="true">→</span></a>)}</div>}
+        {s.style === "tiles" && <div class="tiles">{svcs.slice(0, s.count ?? 6).map((x) => <a class="tile" href={x.path}><Photo n={x.pic} sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" /><div class="cap"><h3>{x.name}</h3><p>{x.short}</p></div></a>)}</div>}
+        {s.style === "cards" && <div class="cards">{svcs.slice(0, s.count ?? 99).map((x) => <a class="card" href={x.path}><h3>{x.name}</h3><p>{x.short}</p><span class="more">{s.more ?? "Read more"} <span aria-hidden="true">→</span></span></a>)}</div>}
+      </div>
+    </section>
+  );
+  if (s.t === "sizes") return (
+    <section class:list={["sec", bg(s.bg)]}>
+      <div class="wrap">
+        <div class="split-head"><div><p class="eyebrow" set:html={eb(s.eyebrow)} /><h2>{s.h}</h2></div><p class="lead">{s.lead}</p></div>
+        <div class="sizes">{s.cards.map((c: any) => <div class={c.hot ? "hot" : undefined}><span class="k">{c.k}</span><div class="m2">{c.m2}</div><h3>{c.h}</h3><ul>{c.li.map((x: string) => <li>{x}</li>)}</ul><Btn href={link(c.btn[1])} label={c.btn[0]} variant={c.hot ? "" : "line"} /></div>)}</div>
+        {s.note && <p class="note">{s.note}</p>}
+      </div>
+    </section>
+  );
+  if (s.t === "layers") return (
+    <section class:list={["sec", bg(s.bg ?? "dark")]}>
+      <div class="wrap layers">
+        <div>
+          <p class="eyebrow" set:html={eb(s.eyebrow)} />
+          <h2>{s.h}</h2>
+          <p class="lead">{s.lead}</p>
+          <ol>{s.li.map((x: string) => <li>{x}</li>)}</ol>
+          {s.btn && <Btn href={link(s.btn[1])} label={s.btn[0]} variant="light" />}
+        </div>
+        <Photo n={s.pic} sizes="(min-width: 960px) 50vw, 100vw" />
+      </div>
+    </section>
+  );
+  if (s.t === "show") return (
+    <section class:list={["sec", bg(s.bg)]}>
+      <div class="wrap center">
+        <p class="eyebrow" set:html={eb(s.eyebrow)} />
+        <h2>{s.h}</h2>
+        <p class="lead">{s.lead}{" "}{s.btn && <a href={link(s.btn[1])}>{s.btn[0]}</a>}</p>
+        <div class="show"><Photo n={s.pic} sizes="(min-width: 1240px) 1200px, 100vw" /><div class="chips">{s.chips.map((c: string) => <span>{c}</span>)}</div></div>
+      </div>
+    </section>
+  );
+  if (s.t === "steps") return (
+    <section class:list={["sec", bg(s.bg)]}>
+      <div class="wrap">
+        <div class="split-head"><div><p class="eyebrow" set:html={eb(s.eyebrow)} /><h2>{s.h}</h2></div><p class="lead">{s.lead}</p></div>
+        <div class="steps">{s.steps.map(([h, p]: string[], i: number) => <div><span class="sn">{i + 1}</span><h3>{h}</h3><p>{p}</p></div>)}</div>
+      </div>
+    </section>
+  );
+  if (s.t === "why") return (
+    <section class:list={["sec", bg(s.bg)]}>
+      <div class="wrap why">
+        <div>
+          <p class="eyebrow" set:html={eb(s.eyebrow)} />
+          <h2>{s.h}</h2>
+          <p class="lead">{s.lead}</p>
+          {s.btn && <Btn href={link(s.btn[1])} label={s.btn[0]} />}
+        </div>
+        <div class="reasons">{s.items.map((x: any) => <div><span class="ic"><Icon n={x.i} /></span><h3>{x.h}</h3><p>{x.p}</p></div>)}</div>
+      </div>
+    </section>
+  );
+  if (s.t === "factors") return (
+    <section class:list={["sec", bg(s.bg)]}>
+      <div class="wrap">
+        <div class="split-head"><div><p class="eyebrow" set:html={eb(s.eyebrow)} /><h2>{s.h}</h2></div><p class="lead">{s.lead}</p></div>
+        <div class="factors">{s.items.map(([h, p]: string[]) => <div><h3>{h}</h3><p>{p}</p></div>)}</div>
+        {s.btn && <p class="after"><Btn href={link(s.btn[1])} label={s.btn[0]} variant="line" /></p>}
+      </div>
+    </section>
+  );
+  if (s.t === "gallery") return (
+    <section class:list={["sec", bg(s.bg)]}>
+      <div class="wrap">
+        <div class="split-head"><div><p class="eyebrow" set:html={eb(s.eyebrow)} /><h2>{s.h}</h2></div><p class="lead">{s.lead}{" "}{s.btn && <a href={link(s.btn[1])}>{s.btn[0]}</a>}</p></div>
+        <div class="tiles">{s.items.map((x: any) => <a class="tile" href={link(x.url)}><Photo n={x.pic} sizes="(min-width: 1000px) 33vw, 100vw" /><div class="cap"><h3>{x.h}</h3><p>{x.p}</p></div></a>)}</div>
+      </div>
+    </section>
+  );
+  if (s.t === "rules") return (
+    <section class:list={["sec", bg(s.bg)]}>
+      <div class="wrap about">
+        <div>
+          <p class="eyebrow" set:html={eb(s.eyebrow)} />
+          <h2>{s.h}</h2>
+          <p class="lead">{s.lead}</p>
+          {s.ps.map((p: string) => <p>{p}</p>)}
+          <Btn href={link(s.btn[1])} label={s.btn[0]} variant="line" />
+        </div>
+        <table class="rules"><tbody>{s.rows.map(([k, v]: string[]) => <tr><th>{k}</th><td>{v}</td></tr>)}</tbody></table>
+      </div>
+    </section>
+  );
+  if (s.t === "areas") return (
+    <section class:list={["sec", bg(s.bg)]}>
+      <div class="wrap">
+        <div class="split-head"><div><p class="eyebrow" set:html={eb(s.eyebrow)} /><h2>{s.h}</h2></div><p class="lead">{s.lead}{" "}<a href={r("areas")}>{s.link}</a></p></div>
+        <div class="cover">{cfg.areas.map((a: any) => <div><p class="c">{a.council}</p><h3>{a.name}</h3><p class="t">{a.towns.join(", ")}</p></div>)}</div>
+      </div>
+    </section>
+  );
+  if (s.t === "faq") return (
+    <section class:list={["sec", bg(s.bg)]}>
+      <div class="wrap faqgrid">
+        <div>
+          <p class="eyebrow" set:html={eb(s.eyebrow)} />
+          <h2>{s.h}</h2>
+          <p class="lead">{s.lead}</p>
+          <Btn href={r("faq")} label={s.btnLabel} variant="line" />
+        </div>
+        <div class="qa">{faqs.slice(0, s.count ?? 8).map((f: any) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+      </div>
+    </section>
+  );
+  if (s.t === "quote") return <Contact where={where} />;
+  if (s.t === "prose") return (
+    <section class:list={["sec", bg(s.bg)]}>
+      <div class="wrap narrow prose">
+        {s.eyebrow && <p class="eyebrow" set:html={eb(s.eyebrow)} />}
+        {s.h && <h2>{s.h}</h2>}
+        {s.ps.map((p: string) => <p set:html={p} />)}
+      </div>
+    </section>
+  );
+  return null;
+})}

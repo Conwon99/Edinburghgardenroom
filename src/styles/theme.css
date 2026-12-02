@@ -1,0 +1,17 @@
+@font-face { font-family: "Playfair Display Variable"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2") format("woff2-variations"); }
+@font-face { font-family: "Source Sans 3 Variable"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2") format("woff2-variations"); }
+:root {
+  color-scheme: only light;
+  --bg: #f7f5f0; --surface: #eeebe3; --surface2: #e5e0d5; --card: #ffffff;
+  --ink: #142235; --text: #384252; --muted: #5c6575; --link: #24467a;
+  --brand: #142235; --brand-d: #0b1624; --brand-t: #ffffff;
+  --accent: #b8924a; --accent-t: #7c5c20; --accent-l: #e6cf9e;
+  --chip: #f1e6cd; --chip-t: #634815; --line: #dfdacd; --line-d: #c9c2b2;
+  --dark: #142235; --dark-text: #c6cdd8; --hdr-bg: rgba(247,245,240,.96); --h1-accent: #7c5c20;
+  --hf: "Playfair Display Variable", Georgia, serif; --bf: "Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif;
+  --hw: 600; --hls: -0.01em; --hlh: 1.12;
+  --rad: 4px; --br-s: 4px; --max: 1240px; --logo-h: 44px;
+  --hero-m: 0 1.25rem; --hero-r: 18px;
+  --stepcols: 5; --fs: 17px;
+  --h1max: 4.2rem;
+}

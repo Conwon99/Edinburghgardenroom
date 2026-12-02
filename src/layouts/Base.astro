@@ -1,0 +1,91 @@
+---
+import "../styles/site.css";
+import "../styles/theme.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import Fab from "../components/Fab.astro";
+import { headFont, bodyFont } from "../lib/fonts";
+import { cfg, biz, svcs, allTowns } from "../lib/cfg";
+interface Props { title: string; desc: string; crumbs?: { name: string; url: string }[]; ld?: object[]; noindex?: boolean; preload?: string; preloadSizes?: string }
+const { title, desc, crumbs = [], ld = [], noindex = false, preload, preloadSizes = "100vw" } = Astro.props;
+const canonical = new URL(Astro.url.pathname, biz.url).href;
+const org = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "@id": `${biz.url}/#business`,
+  name: biz.name,
+  url: `${biz.url}/`,
+  logo: `${biz.url}/logo.png`,
+  image: `${biz.url}/og-image.jpg`,
+  description: cfg.schemaDesc,
+  ...(biz.phoneLink ? { telephone: biz.phoneLink } : {}),
+  ...(biz.email ? { email: biz.email } : {}),
+  priceRange: "££££",
+  geo: { "@type": "GeoCoordinates", latitude: biz.lat, longitude: biz.lng },
+  areaServed: [...cfg.areaServed.map((a: any) => ({ "@type": a.t, name: a.n })), ...allTowns.map((t) => ({ "@type": "Place", name: t }))],
+  knowsAbout: cfg.knowsAbout,
+  hasOfferCatalog: { "@type": "OfferCatalog", name: "Garden rooms", itemListElement: svcs.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, url: `${biz.url}${s.path}` } })) },
+};
+const site = { "@context": "https://schema.org", "@type": "WebSite", "@id": `${biz.url}/#website`, url: `${biz.url}/`, name: biz.name, inLanguage: "en-GB", publisher: { "@id": `${biz.url}/#business` } };
+const page = { "@context": "https://schema.org", "@type": "WebPage", "@id": `${canonical}#webpage`, url: canonical, name: title, description: desc, isPartOf: { "@id": `${biz.url}/#website` }, about: { "@id": `${biz.url}/#business` }, inLanguage: "en-GB" };
+const bc = crumbs.length ? { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: new URL(c.url, biz.url).href })) } : null;
+const blocks = [org, site, page, ...(bc ? [bc] : []), ...ld];
+const bodyCls = [`eb-${cfg.theme.eyebrow}`, `nav-${cfg.layout.nav}`, `r-${cfg.theme.radius}`, `btn-${cfg.theme.btn}`, `h-${cfg.theme.headStyle}`];
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={desc} />
+  <link rel="canonical" href={canonical} />
+  <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"} />
+  <link rel="preload" href={headFont} as="font" type="font/woff2" crossorigin />
+  {bodyFont !== headFont && <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />}
+  {preload && <link rel="preload" as="image" href={`/img/${preload}-1500.webp`} imagesrcset={`/img/${preload}-480.webp 480w, /img/${preload}-750.webp 750w, /img/${preload}-1500.webp 1500w`} imagesizes={preloadSizes} fetchpriority="high" />}
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content={cfg.theme.c.brand} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={biz.name} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={desc} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={`${biz.url}/og-image.jpg`} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={cfg.ogAlt} />
+  <meta property="og:locale" content="en_GB" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={desc} />
+  <meta name="twitter:image" content={`${biz.url}/og-image.jpg`} />
+  {blocks.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b)} />)}
+</head>
+<body class={bodyCls.join(" ")}>
+  <Nav />
+  <main id="main"><slot /></main>
+  <Footer />
+  <Fab />
+  <script>
+    for (const form of document.querySelectorAll<HTMLFormElement>(".js-form")) {
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const ok = form.querySelector(".msg.ok"), bad = form.querySelector(".msg.err");
+        ok?.classList.remove("show"); bad?.classList.remove("show");
+        const fd = new FormData(form);
+        fd.append("websiteUrl", location.href);
+        fd.append("form_location", form.dataset.where || "");
+        try {
+          const res = await fetch(form.action, { method: "POST", body: fd, headers: { Accept: "application/json" } });
+          if (!res.ok) throw new Error();
+          form.reset(); ok?.classList.add("show");
+        } catch { bad?.classList.add("show"); }
+      });
+    }
+  </script>
+</body>
+</html>

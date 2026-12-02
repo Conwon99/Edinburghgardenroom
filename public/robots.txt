@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://edinburghgardenroom.co.uk/sitemap.xml

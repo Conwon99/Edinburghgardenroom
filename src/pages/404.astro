@@ -1,0 +1,8 @@
+---
+import Base from "../layouts/Base.astro";
+import Btn from "../components/Btn.astro";
+import { cfg } from "../lib/cfg";
+---
+<Base title={`Page not found | ${cfg.biz.name}`} desc="That page doesn't exist." noindex>
+  <section class="phead slim"><div class="wrap"><h1>Page not found</h1><p class="lead">That page has moved or never existed. Try the homepage, or get in touch.</p><p style="margin-top:1.5rem"><Btn href="/" label="Back to the homepage" /></p></div></section>
+</Base>

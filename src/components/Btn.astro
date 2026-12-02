@@ -1,0 +1,5 @@
+---
+interface Props { href: string; label: string; variant?: "" | "line" | "light"; full?: boolean }
+const { href, label, variant = "", full = false } = Astro.props;
+---
+<a class:list={["btn", variant, { full }]} href={href}><span>{label}</span><span class="arr" aria-hidden="true">→</span></a>

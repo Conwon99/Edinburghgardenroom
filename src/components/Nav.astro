@@ -1,0 +1,35 @@
+---
+import { cfg, biz, telHref, r } from "../lib/cfg";
+const here = Astro.url.pathname;
+const N = cfg.nav;
+const cur = (u: string) => ((u === "/" ? here === "/" : here.startsWith(u)) ? "page" : undefined);
+const inMore = N.more.items.some(([, u]: string[]) => here.startsWith(u));
+const v = cfg.layout.nav;
+---
+<a class="skip" href="#main">Skip to content</a>
+{N.strip && <aside class="strip" aria-label="Service area"><div class="wrap"><span>{N.strip}</span><span class="hide-s">{biz.phone ? <a href={telHref}>{biz.phone}</a> : <a href={r("contact")}>{N.stripCta}</a>}</span></div></aside>}
+<header class:list={["hdr", `hdr-${v}`]}>
+  <div class="wrap">
+    <a class="logo" href="/" aria-label={`${biz.name} home`}><img src="/logo.svg" width={cfg.logo.w} height={cfg.logo.h} alt={biz.name} /></a>
+    <nav aria-label="Main" class="mainnav">
+      <ul class="menu">
+        {N.main.map(([l, u]: string[]) => <li><a href={u} aria-current={cur(u)}>{l}</a></li>)}
+        <li class="dd">
+          <button type="button" aria-haspopup="true" class={inMore ? "on" : undefined}>{N.more.label}<span aria-hidden="true" class="car">▾</span></button>
+          <ul class="ddm">{N.more.items.map(([l, u]: string[]) => <li><a href={u} aria-current={cur(u)}>{l}</a></li>)}</ul>
+        </li>
+        {N.after.map(([l, u]: string[]) => <li><a href={u} aria-current={cur(u)}>{l}</a></li>)}
+      </ul>
+    </nav>
+    <a class="btn cta" href={r("contact")}><span>{N.cta}</span></a>
+    <details class="mob">
+      <summary aria-label="Open menu"><span class="ln" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+      <nav class="drawer" aria-label="Mobile">
+        {N.main.map(([l, u]: string[]) => <a href={u} aria-current={cur(u)}>{l}</a>)}
+        <details><summary>{N.more.label}</summary>{N.more.items.map(([l, u]: string[]) => <a href={u} aria-current={cur(u)}>{l}</a>)}</details>
+        {N.after.map(([l, u]: string[]) => <a href={u} aria-current={cur(u)}>{l}</a>)}
+        <p class="dcta"><a class="btn full" href={r("contact")}><span>{N.mobCta}</span><span class="arr" aria-hidden="true">→</span></a></p>
+      </nav>
+    </details>
+  </div>
+</header>

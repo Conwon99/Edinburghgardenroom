@@ -1,0 +1,7 @@
+---
+import { pics } from "../lib/cfg";
+interface Props { n: string; sizes?: string; eager?: boolean; alt?: string; class?: string }
+const { n, sizes = "(min-width: 960px) 50vw, 100vw", eager = false, alt, class: cls } = Astro.props;
+const p = pics[n];
+---
+<img class={cls} src={`/img/${p.f}-1500.webp`} srcset={`/img/${p.f}-480.webp 480w, /img/${p.f}-750.webp 750w, /img/${p.f}-1500.webp ${p.w}w`} sizes={sizes} width={p.w} height={p.h} alt={alt ?? p.alt} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} decoding="async" />

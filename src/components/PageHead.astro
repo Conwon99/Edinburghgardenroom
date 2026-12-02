@@ -1,0 +1,15 @@
+---
+import Photo from "./Photo.astro";
+interface Props { h1: string; lead: string; crumbs: { name: string; url: string }[]; n?: string; good?: string[] }
+const { h1, lead, crumbs, n, good } = Astro.props;
+---
+<section class="phead">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">{crumbs.map((c, i) => <>{i > 0 && <span aria-hidden="true">/</span>}{i < crumbs.length - 1 ? <a href={c.url}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</>)}</nav>
+    <div class="g">
+      <h1>{h1}</h1>
+      <div><p class="lead">{lead}</p>{good && <div class="good">{good.map((g) => <span>{g}</span>)}</div>}</div>
+    </div>
+    {n && <div class="banner"><Photo n={n} eager sizes="(min-width: 1280px) 1240px, 100vw" /></div>}
+  </div>
+</section>

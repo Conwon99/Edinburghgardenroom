@@ -1,0 +1,38 @@
+---
+import { cfg, biz, telHref, r } from "../lib/cfg";
+import Icon from "./Icon.astro";
+interface Props { where: string; formFirst?: boolean }
+const { where, formFirst = false } = Astro.props;
+const Q = cfg.quote;
+---
+<section class="sec quote-sec" id="quote">
+  <div class:list={["wrap quote", { "form-first": formFirst }]}>
+    <div class="qcopy">
+      <p class="eyebrow">{Q.eyebrow}</p>
+      <h2>{Q.h}</h2>
+      <p class="lead">{Q.lead}</p>
+      <ul class="facts">
+        {Q.facts.map((f: any) => <li><span class="ic"><Icon n={f.i} /></span><div><small>{f.k}</small><b>{f.v}</b></div></li>)}
+        {biz.phone && <li><span class="ic"><Icon n="phone" /></span><div><small>Call</small><b><a href={telHref}>{biz.phone}</a></b></div></li>}
+        {biz.email && <li><span class="ic"><Icon n="mail" /></span><div><small>Email</small><b><a href={`mailto:${biz.email}`}>{biz.email}</a></b></div></li>}
+      </ul>
+    </div>
+    <form class="form js-form" action={biz.form} method="POST" data-where={where}>
+      <h3>{Q.formH}</h3>
+      <input type="hidden" name="_subject" value={`Quote request – ${biz.name}`} />
+      <input type="hidden" name="site" value={biz.name} />
+      <div class="hp" aria-hidden="true"><input name="_gotcha" tabindex="-1" autocomplete="off" /></div>
+      <div class="two">
+        <div class="f"><label for={`n-${where}`}>Name</label><input id={`n-${where}`} name="name" autocomplete="name" required /></div>
+        <div class="f"><label for={`p-${where}`}>Phone</label><input id={`p-${where}`} name="phone" type="tel" autocomplete="tel" required /></div>
+        <div class="f"><label for={`e-${where}`}>Email</label><input id={`e-${where}`} name="email" type="email" autocomplete="email" required /></div>
+        <div class="f"><label for={`pc-${where}`}>Postcode</label><input id={`pc-${where}`} name="postcode" autocomplete="postal-code" required placeholder={Q.pc} /></div>
+      </div>
+      <div class="f"><label for={`m-${where}`}>{Q.msgLabel}</label><textarea id={`m-${where}`} name="message" placeholder={Q.msgPh}></textarea></div>
+      <button class="send" type="submit">{Q.send}</button>
+      <p class="small">We only use your details to reply to you. <a href={r("privacy")}>Privacy policy</a></p>
+      <div class="msg ok" role="status">{Q.ok}</div>
+      <div class="msg err" role="alert">Sorry, that didn't send. Please try again.</div>
+    </form>
+  </div>
+</section>
