@@ -394,3 +394,5 @@ p { margin: 0 0 1em; }
 .eb-line .hero-full .eyebrow::after { opacity: .7; }
 .eb-pill .quote-sec .eyebrow, .eb-pill .dark .eyebrow { background: rgba(255,255,255,.1); color: var(--accent-l); }
 @media (max-width: 640px) { table.rules th { font-size: 1rem; } }
+.dark .eyebrow { color: var(--accent-l); }
+.dark .eyebrow b { color: #fff; }
