@@ -1,11 +1,13 @@
 ---
 import "../styles/site.css";
 import "../styles/theme.css";
+import "../styles/v2.css";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import Fab from "../components/Fab.astro";
 import { headFont, bodyFont } from "../lib/fonts";
-import { cfg, biz, svcs, allTowns } from "../lib/cfg";
+import { cfg, biz } from "../lib/cfg";
+import { SERVICES, TOWNS, PUBLISHED, MODIFIED } from "../data/site";
 interface Props { title: string; desc: string; crumbs?: { name: string; url: string }[]; ld?: object[]; noindex?: boolean; preload?: string; preloadSizes?: string }
 const { title, desc, crumbs = [], ld = [], noindex = false, preload, preloadSizes = "100vw" } = Astro.props;
 const canonical = new URL(Astro.url.pathname, biz.url).href;
@@ -20,14 +22,13 @@ const org = {
   description: cfg.schemaDesc,
   ...(biz.phoneLink ? { telephone: biz.phoneLink } : {}),
   ...(biz.email ? { email: biz.email } : {}),
-  priceRange: "££££",
-  geo: { "@type": "GeoCoordinates", latitude: biz.lat, longitude: biz.lng },
-  areaServed: [...cfg.areaServed.map((a: any) => ({ "@type": a.t, name: a.n })), ...allTowns.map((t) => ({ "@type": "Place", name: t }))],
+    geo: { "@type": "GeoCoordinates", latitude: biz.lat, longitude: biz.lng },
+  areaServed: [...cfg.areaServed.map((a: any) => ({ "@type": a.t, name: a.n })), ...TOWNS.map((t) => ({ "@type": "Place", name: t }))],
   knowsAbout: cfg.knowsAbout,
-  hasOfferCatalog: { "@type": "OfferCatalog", name: "Garden rooms", itemListElement: svcs.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, url: `${biz.url}${s.path}` } })) },
+  hasOfferCatalog: { "@type": "OfferCatalog", name: "Garden rooms", itemListElement: SERVICES.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.serviceName, url: `${biz.url}${s.slug}` } })) },
 };
 const site = { "@context": "https://schema.org", "@type": "WebSite", "@id": `${biz.url}/#website`, url: `${biz.url}/`, name: biz.name, inLanguage: "en-GB", publisher: { "@id": `${biz.url}/#business` } };
-const page = { "@context": "https://schema.org", "@type": "WebPage", "@id": `${canonical}#webpage`, url: canonical, name: title, description: desc, isPartOf: { "@id": `${biz.url}/#website` }, about: { "@id": `${biz.url}/#business` }, inLanguage: "en-GB" };
+const page = { "@context": "https://schema.org", "@type": "WebPage", "@id": `${canonical}#webpage`, url: canonical, name: title, description: desc, isPartOf: { "@id": `${biz.url}/#website` }, about: { "@id": `${biz.url}/#business` }, inLanguage: "en-GB", datePublished: PUBLISHED, dateModified: MODIFIED };
 const bc = crumbs.length ? { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: new URL(c.url, biz.url).href })) } : null;
 const blocks = [org, site, page, ...(bc ? [bc] : []), ...ld];
 const bodyCls = [`eb-${cfg.theme.eyebrow}`, `nav-${cfg.layout.nav}`, `r-${cfg.theme.radius}`, `btn-${cfg.theme.btn}`, `h-${cfg.theme.headStyle}`];

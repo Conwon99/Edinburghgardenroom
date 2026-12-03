@@ -10,7 +10,7 @@ const hide = Astro.url.pathname.startsWith(r("contact"));
   <script is:inline>
     (function () {
       var fab = document.querySelector('.fab'); if (!fab) return;
-      var hero = document.querySelector('.hero, .phead');
+      var hero = document.querySelector('.hero, .phead, .lhero');
       function lim() { return hero ? hero.offsetTop + hero.offsetHeight - window.innerHeight * 0.4 : 300; }
       function up() { fab.classList.toggle('show', window.scrollY > lim()); }
       up(); window.addEventListener('scroll', up, { passive: true }); window.addEventListener('resize', up);

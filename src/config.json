@@ -68,9 +68,6 @@
   "toilet": "/garden-room-with-wc/",
   "prices": "/garden-room-prices/",
   "planning": "/planning-permission-edinburgh/",
-  "areas": "/areas/",
-  "projects": "/projects/",
-  "faq": "/faq/",
   "about": "/about/",
   "contact": "/contact/",
   "privacy": "/privacy/",
@@ -1010,55 +1007,63 @@
   }
  ],
  "nav": {
-  "strip": "Garden rooms for Edinburgh homes · free site visits",
-  "stripCta": "Free site visit",
+  "strip": "",
+  "stripCta": "",
   "main": [
    [
-    "Garden Offices",
-    "/garden-offices/"
-   ],
-   [
-    "Garden Gyms",
-    "/garden-gyms/"
+    "Home",
+    "/"
    ]
   ],
   "more": {
-   "label": "All rooms",
+   "label": "Garden rooms",
    "items": [
     [
-     "Garden Studios",
+     "Garden offices",
+     "/garden-offices/"
+    ],
+    [
+     "Garden gyms",
+     "/garden-gyms/"
+    ],
+    [
+     "Garden studios",
      "/garden-studios/"
     ],
     [
-     "Garden Pods",
+     "Garden pods",
      "/garden-pods/"
     ],
     [
-     "Insulated Garden Rooms",
+     "Insulated garden rooms",
      "/insulated-garden-rooms/"
     ],
     [
-     "Garden Rooms with a Toilet & Shower",
+     "Garden rooms with WC",
      "/garden-room-with-wc/"
     ]
    ]
   },
   "after": [
    [
-    "Costs",
-    "/garden-room-prices/"
-   ],
-   [
     "Planning",
     "/planning-permission-edinburgh/"
    ],
    [
-    "Gallery",
-    "/projects/"
+    "Prices",
+    "/garden-room-prices/"
+   ],
+   [
+    "About",
+    "/about/"
+   ],
+   [
+    "Contact",
+    "/contact/"
    ]
   ],
-  "cta": "Get a quote",
-  "mobCta": "Book a site visit"
+  "cta": "Free quote ↗",
+  "mobCta": "Get a free quote"
  },
  "layout": {
   "nav": "center",
@@ -1100,78 +1105,90 @@
   "headStyle": "serif"
  },
  "logo": {
-  "w": 170,
-  "h": 48
+  "w": 671,
+  "h": 112
  },
  "footer": {
   "preH": "Ready to talk about your garden room?",
   "preP": "Book a free site visit and get a written quote.",
   "preBtn": "Book a site visit",
-  "about": "Insulated garden offices, gyms, studios and pods for homes across Edinburgh and its suburbs.",
+  "about": "Local garden room builders covering Edinburgh and its suburbs.",
   "quoteLink": "Get a free quote",
   "cols": [
    {
     "h": "Garden rooms",
     "links": [
      [
-      "Garden Offices",
+      "Garden offices",
       "/garden-offices/"
      ],
      [
-      "Garden Gyms",
+      "Garden gyms",
       "/garden-gyms/"
      ],
      [
-      "Garden Studios",
+      "Garden studios",
       "/garden-studios/"
      ],
      [
-      "Garden Pods",
+      "Garden pods",
       "/garden-pods/"
      ],
      [
-      "Insulated Garden Rooms",
+      "Insulated garden rooms",
       "/insulated-garden-rooms/"
      ],
      [
-      "Garden Rooms with a Toilet & Shower",
+      "Garden rooms with WC",
       "/garden-room-with-wc/"
      ]
     ]
    },
    {
-    "h": "Company",
+    "h": "Popular",
     "links": [
      [
-      "Costs",
-      "/garden-room-prices/"
+      "Garden offices",
+      "/garden-offices/"
      ],
      [
       "Planning permission",
       "/planning-permission-edinburgh/"
      ],
      [
-      "Gallery",
-      "/projects/"
+      "Garden room prices",
+      "/garden-room-prices/"
      ],
      [
-      "Areas we cover",
-      "/areas/"
-     ],
-     [
-      "FAQs",
-      "/faq/"
+      "Garden pods",
+      "/garden-pods/"
      ],
      [
       "About us",
       "/about/"
      ],
      [
-      "Contact",
+      "Get a quote",
       "/contact/"
      ]
     ]
+   },
+   {
+    "h": "Areas we cover",
+    "links": []
    }
+  ],
+  "towns": [
+   "Morningside",
+   "Bruntsfield",
+   "The Grange",
+   "Merchiston",
+   "Colinton",
+   "Juniper Green",
+   "Currie",
+   "Balerno",
+   "Corstorphine",
+   "Murrayfield"
   ]
  },
  "quote": {

@@ -1,30 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
-import Btn from "../components/Btn.astro";
-import Photo from "../components/Photo.astro";
-import Sections from "../components/Sections.astro";
-import { cfg, faqLd } from "../lib/cfg";
-const H = cfg.home;
-const tick = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>';
-const v = cfg.layout.hero;
-const heroSizes = v === "split" ? "(min-width: 1000px) 50vw, 100vw" : "100vw";
-const link = (x: string) => (x.startsWith("/") || x.startsWith("#") ? x : cfg.routes[x]);
+import Landing from "../components/v2/Landing.astro";
+import { byKey } from "../data/site";
+import { faqLd, pics } from "../lib/cfg";
+const p = byKey("home");
 ---
-<Base title={H.title} desc={H.desc} ld={[faqLd(cfg.faqs.slice(0, H.faqCount ?? 8))]} preload={cfg.pics[H.pic].f} preloadSizes={heroSizes}>
-  <section class:list={["hero", `hero-${v}`]}>
-    <div class="hin">
-      <div class="copy">
-        <p class="eyebrow">{H.eyebrow}</p>
-        <h1>{H.h1a} <span>{H.h1b}</span></h1>
-        <p class="lead">{H.lead}</p>
-        {H.ticks && <ul class="ticks">{H.ticks.map((t: string) => <li><Fragment set:html={tick} />{t}</li>)}</ul>}
-        <div class="btns"><Btn href="#quote" label={H.btn1} /><Btn href={link(H.btn2[1])} label={H.btn2[0]} variant={v === "full" ? "light" : "line"} /></div>
-      </div>
-      <div class="pic">
-        <Photo n={H.pic} eager sizes={heroSizes} />
-        {H.tag && <div class="tag"><b>{H.tag[0]}</b>{H.tag[1]}</div>}
-      </div>
-    </div>
-  </section>
-  <Sections list={H.sections} />
+<Base title={p.title} desc={p.desc} ld={[faqLd(p.faq!)]} preload={pics[p.pic].f}>
+  <Landing p={p} />
 </Base>

@@ -1,0 +1,90 @@
+---
+import Photo from "../Photo.astro";
+import Icon from "../Icon.astro";
+import QuoteForm from "./QuoteForm.astro";
+import { SERVICES, TOWNS, SITE, type Page } from "../../data/site";
+interface Props { p: Page }
+const { p } = Astro.props;
+const crumbs = p.slug === "/" ? [] : [{ name: "Home", url: "/" }, { name: p.nav, url: p.slug }];
+const tick = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg>';
+const icons = ["check", "leaf", "shield", "bolt", "clock"] as const;
+const preMap: Record<string, string> = { offices: "Garden office", gyms: "Garden gym", studios: "Garden studio", pods: "Garden pod", insulated: "Insulated garden room", toilet: "Garden room with WC", planning: "Help with planning permission" };
+const trust: [string, string][] = [["Free quote & site inspection", "no obligation"], ["10+ years' experience", "building garden rooms"], ["Fully insulated", "for year-round use"], ["40–50 year lifespan", "2 year warranty"]];
+const article = p.kind === "guide" || p.kind === "about" || p.kind === "contact";
+---
+<section class="lhero">
+  <div class="lh-bg"><Photo n={p.pic} eager sizes="100vw" /></div>
+  <div class="wrap lh-in">
+    <div class="lh-copy">
+      {crumbs.length > 0 && <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{p.nav}</span></nav>}
+      <h1>{p.h1}</h1>
+      <p class="lead">{p.sub}</p>
+      <div class="btns">
+        <a class="btn light" href="#quote"><span>Request a free quote</span><span class="arr" aria-hidden="true">↓</span></a>
+        {p.kind === "home" ? <a class="btn ghost" href="#services"><span>Our garden rooms</span></a> : <a class="btn ghost" href={SITE.planning}><span>Planning rules</span></a>}
+      </div>
+    </div>
+    <div class="lh-form" id="quote"><QuoteForm where={`hero-${p.key}`} pre={preMap[p.key] ?? ""} compact /></div>
+  </div>
+</section>
+
+<section class="tbar" aria-label="Why people choose us">
+  <div class="wrap"><ul>{trust.map(([a, b]) => <li><Fragment set:html={tick} /><span><b>{a}</b> {b}</span></li>)}</ul></div>
+</section>
+
+
+{p.why && (
+  <section class="sec s2">
+    <div class="wrap why">
+      <div><p class="eyebrow">Why choose us</p><h2>{p.why.h}</h2>{p.why.lead && <p class="lead">{p.why.lead}</p>}</div>
+      <div class="reasons">{p.why.items.map((x, k) => <div><span class="ic"><Icon n={icons[k % icons.length]} /></span><h3>{x.h}</h3><p set:html={x.p} /></div>)}</div>
+    </div>
+  </section>
+)}
+
+{p.svc && (
+  <section class="sec s1" id="services">
+    <div class:list={["wrap", article ? "narrow guide" : ""]}>
+      {!article && <p class="eyebrow">{p.kind === "home" ? "What we build" : "The detail"}</p>}
+      <h2 class="sh">{p.svc.h}</h2>
+      {!article && p.kind === "home" && <p class="lead shl">Every room uses the same insulated structure. Choose a room type to see what goes into it.</p>}
+      {article
+        ? p.svc.items.map((x) => <div class="gblock"><h2>{x.h}</h2><p set:html={x.p} /></div>)
+        : <div class:list={["svcs", { withpics: p.svc.items.some((x) => x.pic) }]}>{p.svc.items.map((x, k) => <article class="svc">{x.pic && <Photo n={x.pic} sizes="(min-width: 960px) 30vw, 100vw" />}<div><h2>{x.h}</h2><p set:html={x.p} />{p.kind === "home" && SERVICES[k] && <a class="more" href={SERVICES[k].slug}>{SERVICES[k].nav} {SITE.town} <span aria-hidden="true">↗</span></a>}</div></article>)}</div>}
+    </div>
+  </section>
+)}
+
+{p.faq && (
+  <section class="sec s2">
+    <div class="wrap faqgrid">
+      <div><h2>{p.kind === "home" ? `Questions about garden rooms in ${SITE.town}` : `Questions about ${p.nav.toLowerCase()} in ${SITE.town}`}</h2><p class="lead">Straight answers to what people ask us most.</p></div>
+      <div class="qa">{p.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </div>
+  </section>
+)}
+
+{p.kind !== "contact" && (
+  <section class="sec s1 wherework">
+    <div class="wrap ww">
+      <div>
+        <p class="eyebrow">Where we work</p>
+        <h2>{`Garden rooms across ${SITE.region}`}</h2>
+        <p class="lead">We build in {TOWNS.slice(0, -1).join(", ")} and {TOWNS[TOWNS.length - 1]}.</p>
+        <p><a class="more" href={`https://www.google.com/maps/place/${encodeURIComponent(SITE.mapq)}`} rel="noopener" target="_blank">View the area on Google Maps <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <div class="map"><iframe title={`Map of ${SITE.mapq}`} src={`https://www.google.com/maps?q=${encodeURIComponent(SITE.mapq)}&z=11&output=embed`} width="600" height="400" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+  </section>
+)}
+
+{p.kind === "contact" ? (
+  <section class="sec s2" id="form2"><div class="wrap narrow"><QuoteForm where="contact" h="Your details" /></div></section>
+) : (
+  <section class="sec dark fcta">
+    <div class="wrap fcta-in">
+      <div><h2>Ready to get your garden room started?</h2><p class="lead">{p.cta?.p ?? "A free visit, a measured layout and a fixed written quote."}</p></div>
+      <a class="btn light" href="#quote"><span>Get a free quote</span><span class="arr" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+)}

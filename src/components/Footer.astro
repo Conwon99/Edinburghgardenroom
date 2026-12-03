@@ -2,17 +2,17 @@
 import { cfg, biz, telHref, r } from "../lib/cfg";
 const F = cfg.footer;
 ---
-<section class="pre-foot" aria-label={F.preH}>
+{false && <section class="pre-foot" aria-label={F.preH}>
   <div class="wrap">
     <div><h2>{F.preH}</h2><p>{F.preP}</p></div>
     <a class="btn light" href={r("contact")}><span>{F.preBtn}</span><span class="arr" aria-hidden="true">→</span></a>
   </div>
-</section>
+</section>}
 <footer class:list={["foot", `foot-${cfg.layout.footer}`]}>
   <div class="wrap">
     <div class="cols">
       <div class="fb">
-        <a class="logo" href="/"><img src="/logo-light.svg" width={cfg.logo.w} height={cfg.logo.h} alt={biz.name} /></a>
+        <a class="logo" href="/"><img src="/logo-header-light.webp" width={cfg.logo.w} height={cfg.logo.h} alt={biz.name} /></a>
         <p class="fabout">{F.about}</p>
         <ul>
           {biz.phone && <li><a href={telHref}>{biz.phone}</a></li>}
@@ -20,8 +20,8 @@ const F = cfg.footer;
           <li><a href={r("contact")}>{F.quoteLink}</a></li>
         </ul>
       </div>
-      {F.cols.map((c: any) => <div><p class="fh">{c.h}</p><ul>{c.links.map(([l, u]: string[]) => <li><a href={u}>{l}</a></li>)}</ul></div>)}
+      {F.cols.map((c: any) => <div><p class="fh">{c.h}</p>{c.links.length ? <ul>{c.links.map(([l, u]: string[]) => <li><a href={u}>{l}</a></li>)}</ul> : <p class="towns">{(F.towns || []).join(" · ")}</p>}</div>)}
     </div>
-    <div class="base"><span>© {new Date().getFullYear()} {biz.name}</span><a href={r("privacy")}>Privacy Policy</a></div>
+    <div class="base"><span>{`© ${new Date().getFullYear()} ${biz.name}`}</span><span class="blinks"><a href="/sitemap.xml">Sitemap</a><a href={r("privacy")}>Privacy Policy</a></span></div>
   </div>
 </footer>

@@ -10,7 +10,7 @@ const v = cfg.layout.nav;
 {N.strip && <aside class="strip" aria-label="Service area"><div class="wrap"><span>{N.strip}</span><span class="hide-s">{biz.phone ? <a href={telHref}>{biz.phone}</a> : <a href={r("contact")}>{N.stripCta}</a>}</span></div></aside>}
 <header class:list={["hdr", `hdr-${v}`]}>
   <div class="wrap">
-    <a class="logo" href="/" aria-label={`${biz.name} home`}><img src="/logo.svg" width={cfg.logo.w} height={cfg.logo.h} alt={biz.name} /></a>
+    <a class="logo" href="/" aria-label={`${biz.name} home`}><img src="/logo-header.webp" width={cfg.logo.w} height={cfg.logo.h} alt={biz.name} /></a>
     <nav aria-label="Main" class="mainnav">
       <ul class="menu">
         {N.main.map(([l, u]: string[]) => <li><a href={u} aria-current={cur(u)}>{l}</a></li>)}
