@@ -12,7 +12,45 @@ export const SITE = {
  "area": "Edinburgh",
  "mapq": "Edinburgh",
  "pc": "EH10 4AA",
- "planning": "/planning-permission-edinburgh/"
+ "planning": "/planning-permission-edinburgh/",
+ "ui": {
+  "why": "The difference",
+  "faqLead": "Everything people usually want to know.",
+  "svcEye": "What we make",
+  "svcLead": "All our rooms share the same insulated build. Here's how each is fitted out.",
+  "detail": "Details",
+  "ww": "Coverage",
+  "maps": "View on Google Maps",
+  "ctaH": "Thinking about a garden room?",
+  "ctaBtn": "Request a quote",
+  "heroBtn": "Book a free visit",
+  "heroBtn2": "View garden rooms",
+  "planBtn": "Planning explained",
+  "formNote": "Send us a few details and we'll arrange a time to visit.",
+  "formH": "Book a free site visit",
+  "send": "Book my visit",
+  "faqH": "{X}: questions from Edinburgh",
+  "wwH": "Garden rooms in Edinburgh and its suburbs",
+  "wwLead": "Towns we cover include Morningside, Bruntsfield, The Grange, Merchiston, Colinton, Juniper Green, Currie, Balerno, Corstorphine, Murrayfield, Trinity, Inverleith, Blackhall and Davidson's Mains.",
+  "trust": [
+   [
+    "Free site inspection",
+    "no pressure"
+   ],
+   [
+    "A decade's experience",
+    "and counting"
+   ],
+   [
+    "Warm and dry",
+    "insulated throughout"
+   ],
+   [
+    "2 year warranty",
+    "on every room"
+   ]
+  ]
+ }
 };
 export const OUTBOUND: [string, string][] = [
  [
@@ -80,38 +118,38 @@ export const PAGES: Page[] = [
   "kind": "home",
   "nav": "Home",
   "kw": "garden rooms Edinburgh",
-  "title": "Garden Rooms Edinburgh | Insulated, Built in Under a Week",
-  "desc": "Insulated garden rooms in Edinburgh and its suburbs: offices, gyms, studios and pods. Free quote and site inspection, built in under a week, 2 year warranty.",
-  "h1": "Garden Rooms in Edinburgh",
-  "sub": "Over 10 years building insulated garden rooms across Edinburgh and its suburbs. Most are finished on site in under a week.",
   "pic": "twin",
+  "title": "Garden Rooms Edinburgh | Year-Round Insulated Rooms",
+  "desc": "Year-round garden rooms for Edinburgh and its suburbs: built on the right base, fully insulated and wired by a qualified electrician. Ask for a free quote.",
+  "sub": "Insulated garden offices, gyms and studios for homes across Edinburgh and its suburbs, built by a team that's been doing this for more than ten years.",
+  "h1": "Garden Rooms in Edinburgh",
   "why": {
    "h": "Garden rooms built properly, start to finish",
    "items": [
     {
-     "h": "Free quote and site inspection",
-     "p": "We walk the garden, measure access and levels, and check your address against <a href=\"https://www.edinburgh.gov.uk/downloads/file/25397/quick-guide-to-sheds-and-ancillary-buildings\" rel=\"noopener\" target=\"_blank\">City of Edinburgh Council planning rules</a> before you commit to anything."
+     "h": "No guesswork on price",
+     "p": "We visit, measure and check the <a href=\"https://www.edinburgh.gov.uk/downloads/file/25397/quick-guide-to-sheds-and-ancillary-buildings\" rel=\"noopener\" target=\"_blank\">Edinburgh planning position</a> before writing a quote, so the figure you see is the figure you pay."
     },
     {
      "h": "Access through closes and side paths",
      "p": "Our rooms are built from parts two people can carry, so a standard side path or tenement close is enough. We measure access at the first visit."
     },
     {
-     "h": "Fully insulated for year-round use",
-     "p": "Floor, walls and roof are insulated to the same standard, with a vapour control layer and a ventilated cladding gap so the frame stays dry."
+     "h": "Insulation you can't skimp on later",
+     "p": "We insulate all six sides while the frame is open, then seal it behind a vapour control layer. It's the part of the build you never see again, so it's done properly."
     },
     {
-     "h": "Certified electrics",
-     "p": "A qualified electrician runs an armoured supply from your house and certifies the installation to <a href=\"https://electrical.theiet.org/bs-7671/\" rel=\"noopener\" target=\"_blank\">BS 7671</a>."
+     "h": "Electrics signed off",
+     "p": "Power arrives in an armoured cable from your consumer unit. A qualified electrician wires the room and issues a <a href=\"https://electrical.theiet.org/bs-7671/\" rel=\"noopener\" target=\"_blank\">BS 7671</a> certificate."
     },
     {
-     "h": "40–50 year lifespan, 2 year warranty",
-     "p": "The right base, a breathable wall build-up and a rubber membrane roof are what make a room last. Every room is covered for two years."
+     "h": "Long life, low upkeep",
+     "p": "A rubber membrane roof, treated timber and a ventilated wall build-up give a room that should stand for 40 to 50 years. We guarantee our work for two."
     }
    ]
   },
   "svc": {
-   "h": "Garden rooms we build",
+   "h": "Our garden rooms",
    "items": [
     {
      "h": "Garden offices",
@@ -121,7 +159,7 @@ export const PAGES: Page[] = [
     {
      "h": "Garden gyms",
      "pic": "gym",
-     "p": "A strengthened floor, rubber matting and good ventilation for racks, rowers and bikes. See <a href=\"/garden-gyms/\">garden gyms</a>, or read the <a href=\"https://energysavingtrust.org.uk/advice/air-to-air-heat-pumps/\" rel=\"noopener\" target=\"_blank\">Energy Saving Trust guide</a> if you're weighing up heating and cooling with a heat pump."
+     "p": "Train when you like, with a floor built for dropped weights and plenty of ventilation. More on <a href=\"/garden-gyms/\">our garden gyms</a>, and on <a href=\"https://energysavingtrust.org.uk/advice/air-to-air-heat-pumps/\" rel=\"noopener\" target=\"_blank\">heat pumps for heating and cooling</a>."
     },
     {
      "h": "Garden studios",
@@ -131,61 +169,61 @@ export const PAGES: Page[] = [
     {
      "h": "Garden pods",
      "pic": "steps",
-     "p": "Compact rooms for one desk or one hobby. See <a href=\"/garden-pods/\">garden pods</a>. Up to 8m², a pod is <a href=\"https://www.gov.scot/publications/building-standards-technical-handbook-2022-domestic/0-general/0-5-buildings-work-services-fittings-equipment-not-requiring-warrant/\" rel=\"noopener\" target=\"_blank\">outside the building warrant system</a> as long as it's sited correctly."
+     "p": "A compact room for one purpose, built in two or three days. More on <a href=\"/garden-pods/\">garden pods</a>. Small ones sit <a href=\"https://www.gov.scot/publications/building-standards-technical-handbook-2022-domestic/0-general/0-5-buildings-work-services-fittings-equipment-not-requiring-warrant/\" rel=\"noopener\" target=\"_blank\">outside the warrant rules</a>."
     },
     {
      "h": "Insulated garden rooms",
      "pic": "inside",
-     "p": "How we insulate every room, and why the order of the layers matters. See <a href=\"/insulated-garden-rooms/\">insulated garden rooms</a>. We follow the <a href=\"https://www.gov.scot/publications/building-standards-technical-handbook-2022-domestic/0-general/0-5-buildings-work-services-fittings-equipment-not-requiring-warrant/\" rel=\"noopener\" target=\"_blank\">building standards</a> even where no warrant is needed."
+     "p": "The layers that make a garden room usable all year. More on <a href=\"/insulated-garden-rooms/\">insulated garden rooms in Edinburgh</a>, built to the <a href=\"https://www.gov.scot/publications/building-standards-technical-handbook-2022-domestic/0-general/0-5-buildings-work-services-fittings-equipment-not-requiring-warrant/\" rel=\"noopener\" target=\"_blank\">technical standards</a>."
     },
     {
      "h": "Garden rooms with a toilet",
      "pic": "lawn",
-     "p": "A WC, basin or shower, with the drainage planned at the first visit. See <a href=\"/garden-room-with-wc/\">garden rooms with a WC</a>. Any toilet means a <a href=\"https://www.edinburgh.gov.uk/building-warrants/apply-building-warrant\" rel=\"noopener\" target=\"_blank\">building warrant from City of Edinburgh Council</a>, which we handle."
+     "p": "Add a toilet, basin or shower and the room works all day. See <a href=\"/garden-room-with-wc/\">garden rooms with a WC</a>. That needs a <a href=\"https://www.edinburgh.gov.uk/building-warrants/apply-building-warrant\" rel=\"noopener\" target=\"_blank\">building warrant from City of Edinburgh Council</a>; we look after it."
     }
    ]
   },
   "faq": [
    {
-    "q": "Do I need planning permission for a garden room in Edinburgh?",
-    "a": "Usually not. Garden rooms are permitted development if they sit behind the front of the house, are no more than 4m high (2.5m within 1m of a boundary) with eaves under 3m, and cover no more than half the garden. In a conservation area the footprint limit is 8m², so most rooms there need an application."
+    "q": "Will I need a warrant from the council?",
+    "a": "Usually not. The exemption covers detached rooms up to 30m² without sanitary facilities or a stove. A room with a WC always needs one, and we arrange it."
    },
    {
-    "q": "Do I need a building warrant?",
-    "a": "Not for most rooms. A detached room up to 30m² with no toilet, shower or stove doesn't need one, provided that if it's within 1m of the house it's at least 1m from every boundary. Anything with a WC or shower needs a warrant."
+    "q": "Is planning permission needed in Edinburgh?",
+    "a": "Rarely, for a typical garden room behind the house. The limits are 4m in height, 2.5m near a boundary, 3m at the eaves and half the garden. Listed buildings and conservation areas are stricter."
    },
    {
-    "q": "How long does a build take?",
-    "a": "Most rooms are built on site in under a week, from the base to the finished interior. Rooms with a toilet take a few days longer."
+    "q": "Which towns do you build in?",
+    "a": "Morningside, Bruntsfield, The Grange, Merchiston, Colinton, Juniper Green, Currie, Balerno, Corstorphine, Murrayfield, Trinity, Inverleith, Blackhall and Davidson's Mains. If you're close by, ask."
    },
    {
-    "q": "Can you get a garden room into my garden through a close or side path?",
-    "a": "Usually. Our rooms are built from components that two people can carry, so a standard door or path is enough. We measure access at the site visit."
+    "q": "How much does a garden room cost?",
+    "a": "It depends on size, glazing, cladding, the base your ground needs and the cable run. We send a written, itemised quote after a free site visit."
    },
    {
-    "q": "How long will a garden room last?",
-    "a": "Built properly, 40 to 50 years. That depends on a sound base, a ventilated, insulated wall build-up and a good roof."
+    "q": "What lifespan should I expect?",
+    "a": "Forty to fifty years, with a good base, a dry frame and a rubber membrane roof."
    },
    {
-    "q": "Do you do the electrics?",
-    "a": "Yes. A qualified electrician runs an armoured cable from your consumer unit, fits lighting, sockets and heating, and issues a certificate."
+    "q": "Who connects the power?",
+    "a": "Our qualified electrician, using an armoured cable from your fuse board. You get a certificate at the end."
    },
    {
-    "q": "Which areas do you cover?",
-    "a": "Morningside, Bruntsfield, The Grange, Merchiston, Colinton, Juniper Green, Currie, Balerno, Corstorphine, Murrayfield, Trinity, Inverleith, Blackhall and Davidson's Mains."
+    "q": "How quickly can you build it?",
+    "a": "On site, usually less than a week. Plumbing adds a few days."
    },
    {
     "q": "I'm in a conservation area. Do I need planning permission?",
     "a": "Only if the room is over 8m². In Edinburgh's conservation areas, which cover much of Morningside, the Grange, Trinity and Portobello, a garden building up to 8m² can still be permitted development. Anything larger needs an application, and we prepare the drawings with you."
    },
    {
-    "q": "How much does a garden room cost?",
-    "a": "It depends on size, glazing, cladding, the base your ground needs and the cable run. We send a written, itemised quote after a free site visit."
+    "q": "Can you get a garden room into my garden through a close or side path?",
+    "a": "Usually. Our rooms are built from components that two people can carry, so a standard door or path is enough. We measure access at the site visit."
    }
   ],
   "cta": {
-   "h": "Book a free site inspection",
-   "p": "Tell us roughly what you'd like and where it might go. We'll visit, check the planning position and send a written quote."
+   "h": "",
+   "p": "A free visit, a measured layout and a written quote. No obligation."
   }
  },
  {
@@ -194,92 +232,92 @@ export const PAGES: Page[] = [
   "kind": "service",
   "nav": "Garden offices",
   "kw": "garden offices Edinburgh",
-  "serviceName": "Garden office",
-  "title": "Garden Offices Edinburgh | Quiet, Wired and Warm All Year",
-  "desc": "Insulated garden offices in Edinburgh and its suburbs with wired internet, heating and certified electrics. Free site inspection, built in under a week.",
-  "h1": "Garden Offices in Edinburgh",
-  "sub": "Insulated, heated garden offices for people working from home across Edinburgh and its suburbs, built by a team with over 10 years' experience.",
   "pic": "office",
+  "title": "Edinburgh Garden Offices | Heated, Wired, Built in a Week",
+  "desc": "Home office in the garden? We build insulated, wired garden offices across Edinburgh and its suburbs. Free site inspection and quote.",
+  "sub": "Garden offices built for full working days, with heating, wired internet and certified electrics.",
+  "h1": "Garden Offices in Edinburgh",
+  "serviceName": "Garden office",
   "why": {
    "h": "Why a garden office from us",
    "lead": "Edinburgh homes are often short on space, and a spare bedroom office is rarely quiet. A garden office gives you a proper workplace a few steps from the back door.",
    "items": [
     {
-     "h": "Sized around how you work",
-     "p": "We ask about screens, calls, storage and whether two people will share it, then draw the layout with your furniture in it before fixing the size."
+     "h": "Planned around your day",
+     "p": "Calls, screens, files, a second desk: we ask how you work and design around it."
     },
     {
-     "h": "A connection that doesn't drop",
-     "p": "We lay an outdoor-grade data cable in the same trench as the power, so the office has a wired link to your router from day one."
+     "h": "A proper network connection",
+     "p": "Cabled internet from the house, ready for a switch or access point."
     },
     {
-     "h": "Warm and quiet",
-     "p": "Six-sided insulation keeps the heat in and the noise out, so calls stay private and the garden stays quiet."
+     "h": "No noise in, no noise out",
+     "p": "Six-sided insulation and sealed glazing keep the office quiet."
     },
     {
-     "h": "Certified electrics",
-     "p": "Desk-height sockets, LED lighting and a heater on a timer, all installed and certified to <a href=\"https://electrical.theiet.org/bs-7671/\" rel=\"noopener\" target=\"_blank\">BS 7671</a>."
+     "h": "Safe, certified power",
+     "p": "Every office is wired and tested to <a href=\"https://electrical.theiet.org/bs-7671/\" rel=\"noopener\" target=\"_blank\">BS 7671</a> before handover."
     }
    ]
   },
   "svc": {
-   "h": "What goes into a Edinburgh garden office",
+   "h": "Getting the details right",
    "items": [
     {
-     "h": "Layout and size",
-     "p": "One desk and chair fit in about 2.4m by 2.4m. Two desks, or a desk with a sofa or meeting chair, need nearer 3.5m by 3m. We'll show you the layout before you decide."
+     "h": "Floor space",
+     "p": "Start at 2.4m by 2.4m for one desk. Shared offices or ones with a reading chair usually end up around 3.5m by 3m."
     },
     {
-     "h": "Position in the garden",
-     "p": "We look for a quiet, level spot with good light and a sensible cable route. Most offices sit well inside the <a href=\"https://www.gov.scot/publications/circular-1-2024-householder-permitted-development-rights/pages/4/\" rel=\"noopener\" target=\"_blank\">permitted development limits</a>, so no application is needed."
+     "h": "The best spot",
+     "p": "Level ground, decent light and a straightforward trench back to the house. Almost all offices are <a href=\"https://www.gov.scot/publications/circular-1-2024-householder-permitted-development-rights/pages/4/\" rel=\"noopener\" target=\"_blank\">permitted development</a>."
     },
     {
-     "h": "Broadband and power",
-     "p": "Power comes from your consumer unit in an armoured cable, and data from your router alongside it. A desk switch or Wi-Fi access point can go in on day one."
+     "h": "Power and data",
+     "p": "Both run underground from the house in the same trench, then into sockets and a network point by the desk."
     },
     {
-     "h": "Heating",
-     "p": "A panel heater on a timer suits most offices. For daily use, an air-to-air heat pump costs more to fit but less to run; the <a href=\"https://energysavingtrust.org.uk/advice/air-to-air-heat-pumps/\" rel=\"noopener\" target=\"_blank\">Energy Saving Trust</a> explains how they work."
+     "h": "Heating options",
+     "p": "Panel heaters are simple and cheap to fit. An <a href=\"https://energysavingtrust.org.uk/advice/air-to-air-heat-pumps/\" rel=\"noopener\" target=\"_blank\">air-to-air heat pump</a> costs more upfront but heats and cools for less."
     },
     {
-     "h": "Glazing and blinds",
-     "p": "Glazing placed to light the desk without glare on the screen, with blinds on south-facing glass to stop it overheating in summer."
+     "h": "Doors and windows",
+     "p": "Positioned for steady light at the desk, with shading so the room doesn't overheat."
     },
     {
-     "h": "Client visits",
-     "p": "The odd visitor is fine. If clients would come regularly, the council may treat it as a change of use, so ask <a href=\"https://www.edinburgh.gov.uk/downloads/file/25397/quick-guide-to-sheds-and-ancillary-buildings\" rel=\"noopener\" target=\"_blank\">Edinburgh planning</a> first. Compare with our <a href=\"/garden-studios/\">garden studios</a> if the room is for a business."
+     "h": "Visitors",
+     "p": "A client now and then is fine. Steady footfall can need permission from <a href=\"https://www.edinburgh.gov.uk/downloads/file/25397/quick-guide-to-sheds-and-ancillary-buildings\" rel=\"noopener\" target=\"_blank\">City of Edinburgh Council</a>; see <a href=\"/garden-studios/\">garden studios</a> for business use."
     }
    ]
   },
   "faq": [
    {
-    "q": "What size garden office do I need?",
-    "a": "For one person, 2.4m by 2.4m is the practical minimum. For two desks, or a desk plus a sofa, allow 3.5m by 3m or more."
+    "q": "What's the smallest workable office?",
+    "a": "2.4m by 2.4m fits a desk, chair and some shelving."
    },
    {
-    "q": "Will a garden office be warm enough in winter?",
-    "a": "Yes. With insulation in the floor, walls and roof and double glazing, a small timed heater keeps it comfortable all year."
+    "q": "Is a garden office warm in winter?",
+    "a": "Ours are. Every surface is insulated, and a timed heater handles the rest."
    },
    {
-    "q": "Does a garden office need planning permission in Edinburgh?",
-    "a": "Usually not, if it's behind the house, within the height limits and covers no more than half the garden. In a conservation area, anything over 8m² needs an application."
+    "q": "Is planning permission needed for a garden office?",
+    "a": "Not usually. Behind the house and within the height and coverage limits, it's permitted development. Conservation areas allow up to 8m²."
    },
    {
-    "q": "How do you get broadband to the office?",
-    "a": "We run a data cable from your router in the same trench as the power supply, so you plug straight in rather than relying on Wi-Fi."
+    "q": "How fast is the internet out there?",
+    "a": "The same as indoors, because it's cabled from your router."
    },
    {
-    "q": "How much electricity does it use?",
-    "a": "Not much. Lighting, a laptop and a timed heater add a modest amount to your bill, and most of it is winter heating."
+    "q": "What does it cost to run?",
+    "a": "A modest amount, mainly winter heating."
    },
    {
-    "q": "How long does it take to build?",
-    "a": "Usually under a week on site, with the electrics connected and certified on the last day."
+    "q": "How long is the build?",
+    "a": "Typically under a week on site."
    }
   ],
   "cta": {
-   "h": "Get a garden office quote",
-   "p": "Tell us how you work and where the office might go. We'll visit, measure up and send a written quote."
+   "h": "",
+   "p": "Tell us who'll use it and for what. We'll measure up and send a price."
   }
  },
  {
@@ -288,14 +326,14 @@ export const PAGES: Page[] = [
   "kind": "service",
   "nav": "Garden gyms",
   "kw": "garden gyms Edinburgh",
-  "serviceName": "Garden gym",
-  "title": "Garden Gyms Edinburgh | Strong Floors, Built for Training",
-  "desc": "Garden gyms in Edinburgh and its suburbs with strengthened floors, rubber matting, ventilation and power for your kit. Free site inspection and written quote.",
-  "h1": "Garden Gyms in Edinburgh",
-  "sub": "Insulated garden gyms with floors built for racks and dropped weights, for homes across Edinburgh and its suburbs.",
   "pic": "gym",
+  "title": "Garden Gyms Edinburgh | Strong Floors, Built for Training",
+  "desc": "Home gyms in the garden for Edinburgh and its suburbs: reinforced floors, wide doors and good airflow. Insulated and built in under a week.",
+  "sub": "Your own gym, twenty steps from the back door, with a floor that takes heavy kit.",
+  "h1": "Garden Gyms in Edinburgh",
+  "serviceName": "Garden gym",
   "why": {
-   "h": "Why a garden gym from us",
+   "h": "What makes a good garden gym",
    "lead": "Gym time in Edinburgh means a commute and a queue. A garden gym gives you the kit you actually use, ready whenever you are.",
    "items": [
     {
@@ -307,37 +345,37 @@ export const PAGES: Page[] = [
      "p": "Opening windows or vents on two sides, plus an optional extractor fan, clear the heat and moisture from a session."
     },
     {
-     "h": "Headroom for real training",
-     "p": "We check the height you need for pull-ups and overhead work against the <a href=\"https://www.gov.scot/publications/circular-1-2024-householder-permitted-development-rights/pages/4/\" rel=\"noopener\" target=\"_blank\">4m and 2.5m planning limits</a> and design the roof to give you as much as possible."
+     "h": "Ceiling height planned",
+     "p": "We check the clearance you need against the <a href=\"https://www.gov.scot/publications/circular-1-2024-householder-permitted-development-rights/pages/4/\" rel=\"noopener\" target=\"_blank\">4m limit</a> before drawing the roof."
     },
     {
-     "h": "Power where the machines go",
-     "p": "Dedicated sockets for treadmills and bikes, installed and certified to <a href=\"https://electrical.theiet.org/bs-7671/\" rel=\"noopener\" target=\"_blank\">BS 7671</a>."
+     "h": "Dedicated circuits",
+     "p": "Sockets for every machine, installed and tested to <a href=\"https://electrical.theiet.org/bs-7671/\" rel=\"noopener\" target=\"_blank\">BS 7671</a>."
     }
    ]
   },
   "svc": {
-   "h": "What goes into a Edinburgh garden gym",
+   "h": "How we build garden gyms",
    "items": [
     {
-     "h": "Size and layout",
-     "p": "A bike or rower with floor space for stretching fits in about 3m by 2.5m. A squat rack, bench and room to load plates needs nearer 4m by 3m."
+     "h": "Getting the size right",
+     "p": "Cardio only: about 3m by 2.5m. Free weights with a rack: about 4m by 3m."
     },
     {
-     "h": "The floor",
-     "p": "Closer joists, a thicker deck and rubber matting as standard. For heavy Olympic lifting, a concrete base gives the most solid feel where the ground suits it."
+     "h": "Flooring",
+     "p": "Stiffer joists and deck under rubber tiles. For serious lifting we can pour a concrete base if the ground allows."
     },
     {
      "h": "Doors",
      "p": "Wide bifold or sliding doors open a whole side in summer and make it easy to get big kit in and out. We size them for your heaviest machine."
     },
     {
-     "h": "Heating and cooling",
-     "p": "Insulation keeps it from getting cold and clammy between sessions. A heat pump can heat in winter and cool in summer; see the <a href=\"https://energysavingtrust.org.uk/advice/air-to-air-heat-pumps/\" rel=\"noopener\" target=\"_blank\">Energy Saving Trust guide</a>."
+     "h": "Warm and dry",
+     "p": "Insulation keeps the room comfortable between sessions. Consider a <a href=\"https://energysavingtrust.org.uk/advice/air-to-air-heat-pumps/\" rel=\"noopener\" target=\"_blank\">heat pump</a> for heating and cooling."
     },
     {
-     "h": "Mirrors and storage",
-     "p": "A mirror wall, wall-mounted storage and hooks keep the floor clear. If you'd like a shower after training, see <a href=\"/garden-room-with-wc/\">garden rooms with a WC</a>."
+     "h": "Mirrors, storage and showers",
+     "p": "A mirror wall and racks keep it tidy. Showers are covered on <a href=\"/garden-room-with-wc/\">garden rooms with a WC</a>."
     }
    ]
   },
@@ -347,29 +385,29 @@ export const PAGES: Page[] = [
     "a": "For cardio and stretching, 3m by 2.5m. For a squat rack with room to load plates, allow 4m by 3m."
    },
    {
-    "q": "Can the floor take a squat rack?",
-    "a": "Yes. Gym floors get extra joists and a thicker deck, finished with rubber matting."
+    "q": "Will the floor cope with heavy weights?",
+    "a": "Yes. It's reinforced and finished with rubber matting."
    },
    {
-    "q": "Will it get condensation?",
-    "a": "Not with insulation and ventilation together. Opening windows on two sides, or vents plus a fan, clear the moisture quickly."
+    "q": "Does it get condensation after a workout?",
+    "a": "Ventilation clears it quickly."
    },
    {
-    "q": "Can I add a shower?",
-    "a": "Yes. A shower or WC means a building warrant from City of Edinburgh Council, which we arrange along with the drainage."
+    "q": "Can you plumb in a shower?",
+    "a": "Yes, with drainage and a building warrant from City of Edinburgh Council."
    },
    {
-    "q": "Is it too noisy for the neighbours?",
-    "a": "Insulation cuts sound a lot. For dropped weights, rubber matting and a solid base make the biggest difference."
+    "q": "What about noise?",
+    "a": "Insulation and a solid floor keep it contained."
    },
    {
-    "q": "Do I need planning permission?",
-    "a": "Usually not, if it's behind the house and within the height and garden-coverage limits. Conservation areas are stricter."
+    "q": "Does it need planning?",
+    "a": "Usually not, within the height and garden-coverage limits."
    }
   ],
   "cta": {
-   "h": "Get a garden gym quote",
-   "p": "Tell us what kit you have and what you'd like to add. We'll design the floor and layout around it."
+   "h": "",
+   "p": "Get a free site visit and a price for your garden gym."
   }
  },
  {
@@ -378,48 +416,48 @@ export const PAGES: Page[] = [
   "kind": "service",
   "nav": "Garden studios",
   "kw": "garden studios Edinburgh",
-  "serviceName": "Garden studio",
-  "title": "Garden Studios Edinburgh | Light-Filled Rooms to Work In",
-  "desc": "Garden studios in Edinburgh and its suburbs for art, music, crafts or a small business. Insulated, well lit and built in under a week. Free site inspection.",
-  "h1": "Garden Studios in Edinburgh",
-  "sub": "Bright, insulated garden studios for artists, musicians and makers across Edinburgh and its suburbs, from a team with over 10 years' experience.",
   "pic": "studio",
+  "title": "Garden Studios Edinburgh | Rooms for Making and Music",
+  "desc": "Studio space in the garden for artists, musicians and makers in Edinburgh and its suburbs. Built in under a week, free written quote.",
+  "sub": "A room for the work to stay out between sessions, with the light and quiet it needs.",
+  "h1": "Edinburgh Garden Studios",
+  "serviceName": "Garden studio",
   "why": {
-   "h": "Why a garden studio from us",
+   "h": "What goes into our studios",
    "lead": "The city has a lot of artists, writers and musicians working from home. A garden studio gives the work a room of its own, with good light and a door that shuts.",
    "items": [
     {
-     "h": "Light planned for the work",
-     "p": "North-facing glass for steady daylight when painting, or wide doors and corner glazing for a bright, open room."
+     "h": "Glazing where it helps",
+     "p": "Windows placed so light falls on the work, not in your eyes."
     },
     {
-     "h": "Sound kept in",
-     "p": "Music studios get extra acoustic insulation, better door seals and heavier glazing."
+     "h": "Sound control",
+     "p": "Extra insulation and sealed doors for music."
     },
     {
-     "h": "Fitted out, not just built",
-     "p": "Shelves, benches and cupboards planned into the layout, with sockets where your tools will actually go."
+     "h": "Fitted to your craft",
+     "p": "Storage, benches and sockets laid out for how you work."
     },
     {
-     "h": "Planning checked first",
-     "p": "Morningside, the Grange and Trinity are <a href=\"https://www.edinburgh.gov.uk/conservation-2/conservation-areas\" rel=\"noopener\" target=\"_blank\">conservation areas</a>, where the limits are tighter. We check your address before designing."
+     "h": "Local rules looked up",
+     "p": "Studios in <a href=\"https://www.edinburgh.gov.uk/conservation-2/conservation-areas\" rel=\"noopener\" target=\"_blank\">Morningside, the Grange and Trinity</a> have stricter size limits. We confirm the position at the site visit."
     }
    ]
   },
   "svc": {
-   "h": "What goes into a Edinburgh garden studio",
+   "h": "Inside a Edinburgh garden studio",
    "items": [
     {
-     "h": "Art and craft studios",
-     "p": "Wipeable surfaces, plenty of sockets and storage for materials, with glazing placed so light falls on the bench, not your shoulder."
+     "h": "Art studios",
+     "p": "Light on the work, washable floors and storage for materials."
     },
     {
-     "h": "Music rooms",
-     "p": "Acoustic insulation, sealed doors and double glazing cut sound a long way. Full soundproofing for drums needs a heavier build, which we can quote for."
+     "h": "Music and recording",
+     "p": "Extra insulation and seals keep sound in. We can quote a heavier build for drums."
     },
     {
-     "h": "Small business rooms",
-     "p": "Low-key businesses with few visitors usually fit within planning rules. If customers would come regularly, check with <a href=\"https://www.edinburgh.gov.uk/downloads/file/25397/quick-guide-to-sheds-and-ancillary-buildings\" rel=\"noopener\" target=\"_blank\">Edinburgh planning</a> first."
+     "h": "Business use",
+     "p": "Few visitors: usually fine. Lots of customers: check with <a href=\"https://www.edinburgh.gov.uk/downloads/file/25397/quick-guide-to-sheds-and-ancillary-buildings\" rel=\"noopener\" target=\"_blank\">Edinburgh planning</a>."
     },
     {
      "h": "Water and sinks",
@@ -427,39 +465,39 @@ export const PAGES: Page[] = [
     },
     {
      "h": "Heating",
-     "p": "Insulation does most of the work. A timed panel heater suits most studios; see <a href=\"/insulated-garden-rooms/\">how we insulate</a>."
+     "p": "A small timed heater, thanks to <a href=\"/insulated-garden-rooms/\">six-sided insulation</a>."
     }
    ]
   },
   "faq": [
    {
-    "q": "Can I run a business from a garden studio?",
-    "a": "Often, yes. Businesses with occasional visitors are usually fine. Regular customers can count as a change of use, so speak to the council first."
+    "q": "Do I need permission to work from a studio?",
+    "a": "Not for quiet work. Regular customers can need planning permission."
    },
    {
-    "q": "Can you soundproof a music studio?",
-    "a": "We can cut sound a long way with acoustic insulation, sealed doors and heavier glazing. Tell us what you play and we'll specify it."
+    "q": "Will music carry to the neighbours?",
+    "a": "Much less with acoustic insulation and sealed doors."
    },
    {
-    "q": "Which way should a studio face?",
-    "a": "For painting, north-facing glass gives the steadiest light. For a bright room, wide doors to the south or west, with blinds."
+    "q": "Which direction is best?",
+    "a": "North for painting light; south or west for a bright, open room."
    },
    {
-    "q": "Can I have water in a studio?",
-    "a": "Yes. A sink and water supply can be added. A toilet or shower needs a building warrant."
+    "q": "Can it have a sink?",
+    "a": "Yes. A toilet would need a building warrant."
    },
    {
-    "q": "Will it be warm enough in winter?",
-    "a": "Yes. Every studio is insulated on all six sides, so a small heater keeps it comfortable."
+    "q": "Is it warm in winter?",
+    "a": "Yes, every surface is insulated."
    },
    {
-    "q": "How long does it take?",
-    "a": "Most studios are built on site in under a week."
+    "q": "When would it be ready?",
+    "a": "Usually within a week."
    }
   ],
   "cta": {
-   "h": "Get a garden studio quote",
-   "p": "Tell us what you make or play, and we'll design the light, sound and storage around it."
+   "h": "",
+   "p": "Get a free site visit and a quote for your garden studio."
   }
  },
  {
@@ -468,44 +506,44 @@ export const PAGES: Page[] = [
   "kind": "service",
   "nav": "Garden pods",
   "kw": "garden pods Edinburgh",
-  "serviceName": "Garden pod",
-  "title": "Garden Pods Edinburgh | Compact Insulated Garden Rooms",
-  "desc": "Compact, insulated garden pods for gardens in Edinburgh and its suburbs: a desk, a hobby or a quiet room. Usually built in two or three days. Free site visit.",
-  "h1": "Garden Pods in Edinburgh",
-  "sub": "Small, fully insulated garden rooms for one desk or one hobby, built for gardens across Edinburgh and its suburbs.",
   "pic": "steps",
+  "title": "Garden Pod Edinburgh | Small Insulated Rooms",
+  "desc": "Compact, insulated garden pods for gardens in Edinburgh and its suburbs: a desk, a hobby or a quiet room. Usually built in two or three days. Free site visit.",
+  "sub": "The simplest garden room we build, and often the quickest to get approved.",
+  "h1": "Garden Pods in Edinburgh",
+  "serviceName": "Garden pod",
   "why": {
-   "h": "Why a garden pod from us",
+   "h": "Why go small",
    "lead": "Many Edinburgh gardens are long and narrow, or awkward to reach. A garden pod is small enough to carry through and fits where a bigger room won't.",
    "items": [
     {
-     "h": "Built like our bigger rooms",
-     "p": "The same six-sided insulation, membranes, glazing and electrics, just smaller."
+     "h": "Same quality, smaller size",
+     "p": "Insulation, membranes, glazing and electrics all match our bigger rooms."
     },
     {
      "h": "Fits smaller gardens",
      "p": "Pods suit long, narrow Edinburgh gardens and plots that are awkward to reach."
     },
     {
-     "h": "Simpler paperwork",
-     "p": "Up to 8m², a pod sited correctly is <a href=\"https://www.gov.scot/publications/building-standards-technical-handbook-2022-domestic/0-general/0-5-buildings-work-services-fittings-equipment-not-requiring-warrant/\" rel=\"noopener\" target=\"_blank\">exempt from building warrants</a>, and it's well inside the planning limits."
+     "h": "Warrant-free sizes",
+     "p": "Pods up to 8m² are <a href=\"https://www.gov.scot/publications/building-standards-technical-handbook-2022-domestic/0-general/0-5-buildings-work-services-fittings-equipment-not-requiring-warrant/\" rel=\"noopener\" target=\"_blank\">outside the warrant system</a> if sited correctly."
     },
     {
-     "h": "Quick to build",
-     "p": "Most pods are built in two or three days, with the electrics finished on the last day."
+     "h": "Fast",
+     "p": "Usually finished in two or three days."
     }
    ]
   },
   "svc": {
-   "h": "What goes into a Edinburgh garden pod",
+   "h": "Inside a Edinburgh garden pod",
    "items": [
     {
      "h": "Sizes",
      "p": "Around 2m by 2m is the practical minimum for a desk and chair. Most pods are between 2.4m by 2m and 3m by 3m. For more room, see <a href=\"/garden-offices/\">garden offices</a>."
     },
     {
-     "h": "Making a small room work",
-     "p": "Full-height glazing, pale walls and built-in shelving keep the floor clear and make the pod feel bigger."
+     "h": "Space-saving design",
+     "p": "Tall glazing and built-in storage keep things open."
     },
     {
      "h": "On sloping ground",
@@ -516,40 +554,40 @@ export const PAGES: Page[] = [
      "p": "An armoured supply from the house, with an optional data cable. Everything is certified to <a href=\"https://electrical.theiet.org/bs-7671/\" rel=\"noopener\" target=\"_blank\">BS 7671</a>."
     },
     {
-     "h": "Conservation areas",
-     "p": "In a <a href=\"https://www.edinburgh.gov.uk/conservation-2/conservation-areas\" rel=\"noopener\" target=\"_blank\">conservation area</a>, garden buildings up to 8m² can still be permitted development, which makes a pod the simplest option there."
+     "h": "In a conservation area",
+     "p": "Up to 8m² can still be <a href=\"https://www.edinburgh.gov.uk/conservation-2/conservation-areas\" rel=\"noopener\" target=\"_blank\">permitted development</a> in a conservation area."
     }
    ]
   },
   "faq": [
    {
-    "q": "How small can a garden pod be?",
-    "a": "About 2m by 2m for a desk and chair. For room to move, 2.4m by 2.4m is more comfortable."
+    "q": "What's the smallest pod you build?",
+    "a": "About 2m by 2m."
    },
    {
-    "q": "Does a pod need planning permission?",
-    "a": "Not normally. Pods are well within permitted development, and up to 8m² they're allowed in conservation areas too."
+    "q": "Will I need planning for a pod?",
+    "a": "Not usually. Pods are well within the limits."
    },
    {
-    "q": "Does a pod need a building warrant?",
-    "a": "Not up to 8m², as long as it's sited correctly. Up to 30m² is usually exempt as well, unless it has a toilet, shower or stove."
+    "q": "Is a warrant needed?",
+    "a": "Not under 8m² if correctly sited."
    },
    {
-    "q": "Is a pod warm enough to work in?",
-    "a": "Yes. Pods are insulated on all six sides and double-glazed, so a small heater is enough."
+    "q": "Is a pod properly insulated?",
+    "a": "Yes, on all six sides."
    },
    {
-    "q": "Can a pod go on a slope?",
-    "a": "Yes. We level it on ground screws or a raised frame and add steps to the door."
+    "q": "Can you build one on a slope?",
+    "a": "Yes, on ground screws or a raised frame."
    },
    {
-    "q": "How long does it take?",
-    "a": "Usually two or three days on site."
+    "q": "How long on site?",
+    "a": "Two to three days."
    }
   ],
   "cta": {
-   "h": "Get a garden pod quote",
-   "p": "Tell us what the pod is for and where it might go. We'll check the space and send a written quote."
+   "h": "",
+   "p": "Tell us what you'd use it for. We'll measure and price it."
   }
  },
  {
@@ -558,92 +596,92 @@ export const PAGES: Page[] = [
   "kind": "service",
   "nav": "Insulated garden rooms",
   "kw": "insulated garden rooms Edinburgh",
-  "serviceName": "Insulated garden room",
-  "title": "Insulated Garden Rooms Edinburgh | Warm and Dry All Year",
-  "desc": "Insulated garden rooms in Edinburgh: six-sided insulation, vapour control and ventilated cladding for a room that's warm, dry and cheap to heat all year.",
-  "h1": "Insulated Garden Rooms in Edinburgh",
-  "sub": "Every room we build across Edinburgh and its suburbs is insulated on all six sides. Here's what goes into the walls, and why the order matters.",
   "pic": "inside",
+  "title": "Insulated Garden Rooms Edinburgh | Warm and Dry All Year",
+  "desc": "Insulated garden rooms in Edinburgh that you can use in January. Six-sided insulation and a breathable build-up.",
+  "sub": "A garden room is only as good as the layers you can't see. This is what goes into ours.",
+  "h1": "Insulated Garden Rooms in Edinburgh",
+  "serviceName": "Insulated garden room",
   "why": {
    "h": "Why our build-up works",
    "lead": "Edinburgh winters are long, damp and windy. A properly insulated room is the difference between a space you use every day and a cold box.",
    "items": [
     {
-     "h": "No cold surfaces",
-     "p": "Floor, walls and roof are insulated to the same standard, with the joints sealed, so condensation has nowhere to form."
+     "h": "No condensation",
+     "p": "Sealed joints and insulated surfaces leave nowhere for damp to form."
     },
     {
-     "h": "A frame that stays dry",
-     "p": "A vapour control layer inside and a breathable membrane outside keep moisture out of the timber."
+     "h": "Damp kept out",
+     "p": "Vapour control on the warm side, a breathable membrane on the cold side."
     },
     {
-     "h": "Built to the standards",
-     "p": "Even where no warrant is needed, the <a href=\"https://www.gov.scot/publications/building-standards-technical-handbook-2022-domestic/0-general/0-5-buildings-work-services-fittings-equipment-not-requiring-warrant/\" rel=\"noopener\" target=\"_blank\">building regulations still apply</a>, and we build to them."
+     "h": "Regulations met",
+     "p": "Built to the <a href=\"https://www.gov.scot/publications/building-standards-technical-handbook-2022-domestic/0-general/0-5-buildings-work-services-fittings-equipment-not-requiring-warrant/\" rel=\"noopener\" target=\"_blank\">Scottish building standards</a>."
     },
     {
-     "h": "Cheap to run",
-     "p": "A well-insulated room needs very little heat. A timed panel heater suits most; for daily use, see the <a href=\"https://energysavingtrust.org.uk/advice/air-to-air-heat-pumps/\" rel=\"noopener\" target=\"_blank\">Energy Saving Trust on heat pumps</a>."
+     "h": "Running costs",
+     "p": "Low. A <a href=\"https://energysavingtrust.org.uk/advice/air-to-air-heat-pumps/\" rel=\"noopener\" target=\"_blank\">heat pump</a> cuts them further if you're out there every day."
     }
    ]
   },
   "svc": {
-   "h": "The layers, inside to out",
+   "h": "From the ground up",
    "items": [
     {
      "h": "Base",
      "p": "Ground screws, a timber frame or concrete, chosen after we've seen your soil, slope and trees. Old gardens can hide rubble, old foundations and shallow services, so we check before choosing."
     },
     {
-     "h": "Insulated floor",
-     "p": "Insulation between the floor joists, so the floor isn't the cold surface in winter."
+     "h": "The floor",
+     "p": "Insulated between the joists so your feet stay warm."
     },
     {
-     "h": "Walls and vapour control",
-     "p": "Insulation fills the timber frame, with a vapour control layer on the warm side so moist indoor air never reaches cold timber."
+     "h": "The walls",
+     "p": "Insulation in the frame and a vapour control layer on the inside face."
     },
     {
-     "h": "Breathable membrane and ventilated cladding",
-     "p": "Outside the frame, a breather membrane and an air gap behind the cladding let any moisture dry out. That gap is what keeps a room sound for decades."
+     "h": "Cladding gap",
+     "p": "A ventilated cavity behind the cladding lets moisture escape."
     },
     {
-     "h": "Roof",
-     "p": "An insulated roof finished with a rubber (EPDM) membrane, fixed for the wind across the city, with ventilation that copes with damp haar near the Forth."
+     "h": "The roof",
+     "p": "Insulated, then sealed under a single rubber (EPDM) sheet, fixed for the wind across the city, with ventilation that copes with damp haar near the Forth."
     },
     {
-     "h": "Glazing",
-     "p": "Double-glazed doors and windows in sealed frames. See how this comes together in a <a href=\"/garden-offices/\">garden office</a> or <a href=\"/garden-gyms/\">garden gym</a>."
+     "h": "Glass",
+     "p": "Double glazing in sealed frames. See a <a href=\"/garden-offices/\">garden office</a> or <a href=\"/garden-gyms/\">garden gym</a>."
     }
    ]
   },
   "faq": [
    {
-    "q": "Can I use an insulated garden room in winter?",
-    "a": "Yes, every month of the year, with a small heater on a timer."
+    "q": "Is it usable all year?",
+    "a": "Yes. A small timed heater is enough."
    },
    {
-    "q": "Will it get condensation or mould?",
-    "a": "Not when the vapour control layer and ventilated cladding are fitted properly, which we do on every room."
+    "q": "Does it get damp?",
+    "a": "Not with the layers in the right order."
    },
    {
-    "q": "How much does it cost to heat?",
-    "a": "Less than people expect, because the room holds its heat. A heat pump lowers running costs further for rooms used daily."
+    "q": "Is it expensive to heat?",
+    "a": "No, because it holds the heat well."
    },
    {
-    "q": "What's the difference from a summer house?",
-    "a": "A summer house usually has thin walls and no floor or roof insulation. Ours are insulated on all six sides and built to the building standards."
+    "q": "Summer house or garden room?",
+    "a": "A garden room is insulated and built to the standards; a summer house usually isn't."
    },
    {
-    "q": "Does insulation help with noise?",
-    "a": "Yes. It keeps sound in and out, which matters for offices and music rooms."
+    "q": "Is it soundproofed?",
+    "a": "Insulation cuts noise a lot."
    },
    {
-    "q": "How long will it last?",
-    "a": "40 to 50 years, with a sound base, a dry frame and a good roof."
+    "q": "Lifespan?",
+    "a": "40 to 50 years with a good base and roof."
    }
   ],
   "cta": {
-   "h": "Talk to us about your room",
-   "p": "We'll explain the build-up for your garden at the site visit and put it in the written quote."
+   "h": "",
+   "p": "Book a free visit and we'll talk you through how your room would be built."
   }
  },
  {
@@ -652,31 +690,31 @@ export const PAGES: Page[] = [
   "kind": "service",
   "nav": "Garden rooms with WC",
   "kw": "garden room with toilet Edinburgh",
-  "serviceName": "Garden room with toilet",
-  "title": "Garden Room with Toilet Edinburgh | WC and Shower Rooms",
-  "desc": "Garden rooms with a toilet, basin or shower in Edinburgh. We plan the drainage and arrange the building warrant with City of Edinburgh Council.",
-  "h1": "Garden Rooms with a Toilet in Edinburgh",
-  "sub": "A WC, basin or shower turns a garden room into an all-day office, guest room or gym. We handle the drainage and the warrant.",
   "pic": "lawn",
+  "title": "Edinburgh Garden Rooms with a Toilet | Plumbing Included",
+  "desc": "Add a WC or shower to your garden room in Edinburgh. Drainage, hot water and the building warrant, all handled.",
+  "sub": "Plumbing makes a garden room work all day. We plan the drains and apply for the warrant.",
+  "h1": "Garden Rooms with a Toilet in Edinburgh",
+  "serviceName": "Garden room with toilet",
   "why": {
-   "h": "Why add a WC with us",
+   "h": "The whole job, sorted",
    "lead": "A WC makes a garden office or studio usable all day. It needs a building warrant from the City of Edinburgh Council, plus a drainage connection we plan at the first visit.",
    "items": [
     {
-     "h": "Drainage planned first",
-     "p": "We find your nearest foul connection at the site visit and work out the fall before the room position is fixed."
+     "h": "Drains found early",
+     "p": "We locate the foul connection at the first visit and plan the fall before fixing the room's position."
     },
     {
-     "h": "Warrant handled",
-     "p": "A toilet, basin or shower always means a <a href=\"https://www.edinburgh.gov.uk/building-warrants/apply-building-warrant\" rel=\"noopener\" target=\"_blank\">building warrant from City of Edinburgh Council</a>. We draw it up, submit it and deal with inspections."
+     "h": "Building warrant included",
+     "p": "Drawings, application and inspections for the <a href=\"https://www.edinburgh.gov.uk/building-warrants/apply-building-warrant\" rel=\"noopener\" target=\"_blank\">City of Edinburgh Council warrant</a>."
     },
     {
-     "h": "Ventilation and finishes",
-     "p": "A mechanical extractor and waterproof wall and floor finishes, so the room stays dry."
+     "h": "No damp",
+     "p": "Mechanical extraction and wet-room grade finishes."
     },
     {
-     "h": "Certified electrics",
-     "p": "Water heater, fan and lighting installed and certified to <a href=\"https://electrical.theiet.org/bs-7671/\" rel=\"noopener\" target=\"_blank\">BS 7671</a>."
+     "h": "Certified",
+     "p": "All electrics tested to <a href=\"https://electrical.theiet.org/bs-7671/\" rel=\"noopener\" target=\"_blank\">the wiring regulations</a>."
     }
    ]
   },
@@ -684,56 +722,56 @@ export const PAGES: Page[] = [
    "h": "What's involved",
    "items": [
     {
-     "h": "Drainage",
-     "p": "Waste runs by gravity to the nearest manhole or soil pipe where the fall allows. Where the room is lower or further away, a small macerator pump lifts it."
+     "h": "Drains",
+     "p": "Gravity where the fall allows; a macerator where it doesn't."
     },
     {
-     "h": "Building warrant",
-     "p": "Under the <a href=\"https://www.gov.scot/publications/building-standards-technical-handbook-2022-domestic/0-general/0-5-buildings-work-services-fittings-equipment-not-requiring-warrant/\" rel=\"noopener\" target=\"_blank\">building standards</a>, any garden room with a sanitary facility needs a warrant, whatever its size. We prepare the drawings and the application."
+     "h": "Warrant",
+     "p": "Required for any toilet or shower under the <a href=\"https://www.gov.scot/publications/building-standards-technical-handbook-2022-domestic/0-general/0-5-buildings-work-services-fittings-equipment-not-requiring-warrant/\" rel=\"noopener\" target=\"_blank\">building standards</a>, whatever the size."
     },
     {
-     "h": "Space",
-     "p": "A WC and basin need about 1.2m by 1.5m. A shower room needs about 1.8m by 1.5m. Both sit behind their own door."
+     "h": "How much room",
+     "p": "About 1.2m by 1.5m for a WC and basin; 1.8m by 1.5m with a shower."
     },
     {
      "h": "Hot water",
-     "p": "An instant or small-tank water heater, sized for a basin or shower."
+     "p": "Instant or small-tank, sized to suit."
     },
     {
-     "h": "Planning",
-     "p": "Adding a toilet doesn't change the planning position. Using the room as separate living accommodation would. For a gym with a shower, see <a href=\"/garden-gyms/\">garden gyms</a>."
+     "h": "Planning position",
+     "p": "Unchanged by the toilet, as long as it isn't a separate home. Gym with a shower? See <a href=\"/garden-gyms/\">garden gyms</a>."
     }
    ]
   },
   "faq": [
    {
-    "q": "Does a garden room with a toilet need a building warrant?",
-    "a": "Yes. In Scotland any toilet, basin or shower in a garden room needs one, whatever its size. We handle the application."
+    "q": "Is a warrant needed for a toilet?",
+    "a": "Yes, always in Scotland. We apply for it."
    },
    {
-    "q": "Does it need planning permission?",
-    "a": "Usually not, as long as the room is used with the house and not as a separate home."
+    "q": "Does it need planning?",
+    "a": "Not normally."
    },
    {
-    "q": "What if my garden is lower than the drains?",
-    "a": "We fit a small macerator pump to lift the waste up to the drain."
+    "q": "My garden sits below the drains. Can it still work?",
+    "a": "Yes, with a macerator pump."
    },
    {
-    "q": "How much space does a WC take?",
-    "a": "About 1.2m by 1.5m for a WC and basin, or 1.8m by 1.5m with a shower."
+    "q": "How much floor space?",
+    "a": "1.2m by 1.5m, or 1.8m by 1.5m with a shower."
    },
    {
-    "q": "Can I sleep in it?",
-    "a": "Occasional guest use is common. Using it as a separate home needs planning permission."
+    "q": "Can guests stay over?",
+    "a": "Occasionally, yes. Not as a separate home."
    },
    {
-    "q": "How long does it take?",
-    "a": "The room itself takes under a week on site. Drainage and warrant inspections add a few days."
+    "q": "What's the timeline?",
+    "a": "Under a week on site, plus inspections."
    }
   ],
   "cta": {
-   "h": "Get a quote for a room with a WC",
-   "p": "We'll find your drainage connection at the site visit and price the whole job, warrant included."
+   "h": "",
+   "p": "Tell us what plumbing you'd like. We'll plan it and send a written quote."
   }
  },
  {
@@ -742,73 +780,73 @@ export const PAGES: Page[] = [
   "kind": "guide",
   "nav": "Planning",
   "kw": "garden room planning permission Edinburgh",
-  "title": "Garden Room Planning Permission Edinburgh | 2024 Rules",
-  "desc": "Do you need planning permission or a building warrant for a garden room in Edinburgh? The Scottish rules, conservation areas and council contacts.",
-  "h1": "Garden Room Planning Permission in Edinburgh",
-  "sub": "Most garden rooms in Edinburgh don't need a planning application. Here are the limits, the exceptions and when a building warrant is needed.",
   "pic": "steps",
+  "title": "Edinburgh Garden Room Planning Guide | 2024 Rules",
+  "desc": "When a garden room in Edinburgh needs planning permission, when it doesn't, and what changes in a conservation area.",
+  "sub": "Most garden rooms in Edinburgh don't need a planning application. Here are the limits, the exceptions and when a building warrant is needed.",
+  "h1": "Garden Room Planning Permission, Edinburgh",
   "svc": {
    "h": "The rules",
    "items": [
     {
-     "h": "Permitted development (Class 3A)",
-     "p": "Under <a href=\"https://www.gov.scot/publications/circular-1-2024-householder-permitted-development-rights/pages/4/\" rel=\"noopener\" target=\"_blank\">Planning Circular 1/2024</a>, a garden room doesn't need planning permission if: it's not forward of a wall of the house that faces a road; no part is over 4m high; any part within 1m of a boundary is no more than 2.5m high; the eaves are no higher than 3m; and, with other buildings, it covers no more than half the garden (not counting the house, hard surfaces or decking)."
+     "h": "What permitted development allows",
+     "p": "Scotland's householder rules (<a href=\"https://www.gov.scot/publications/circular-1-2024-householder-permitted-development-rights/pages/4/\" rel=\"noopener\" target=\"_blank\">Circular 1/2024, Class 3A</a>) let you build behind the house without an application, as long as the room is under 4m tall, no more than 2.5m tall within 1m of a boundary, has eaves of 3m or less and leaves at least half the garden free (the house, decking and paving don't count)."
     },
     {
-     "h": "Conservation areas",
-     "p": "In a conservation area the footprint limit is 8m². Locally these include Morningside, Merchiston, the Grange, Inverleith, Trinity, Portobello and many other suburbs. Some conservation areas also have extra controls, so check yours on the <a href=\"https://www.edinburgh.gov.uk/conservation-2/conservation-areas\" rel=\"noopener\" target=\"_blank\">City of Edinburgh Council conservation areas page</a>."
+     "h": "Conservation areas near you",
+     "p": "Morningside, Merchiston, the Grange, Inverleith, Trinity, Portobello and many other suburbs are conservation areas, where the size limit is 8m². <a href=\"https://www.edinburgh.gov.uk/conservation-2/conservation-areas\" rel=\"noopener\" target=\"_blank\">City of Edinburgh Council</a> has maps and any additional restrictions."
     },
     {
-     "h": "Listed buildings and flats",
-     "p": "Within the grounds of a listed building the limit is 4m², and listed building consent may be needed. Flats have their own, more limited rules, so most garden rooms for flats need an application."
+     "h": "Listed homes and flats",
+     "p": "In the grounds of a listed building, 4m² is the limit, and consent may also be needed. Flats have narrower rights, so expect to apply."
     },
     {
-     "h": "Separate living accommodation",
-     "p": "A garden room must be used with the house. Using it as a separate home always needs planning permission."
+     "h": "Not a separate home",
+     "p": "Permitted development covers rooms used with the house. A self-contained home needs permission."
     },
     {
      "h": "Building warrants",
      "p": "Building standards are separate from planning. A detached room up to 30m² with no toilet, shower or stove usually needs no warrant, as long as, if it's within 1m of the house, it's at least 1m from every boundary (<a href=\"https://www.gov.scot/publications/building-standards-technical-handbook-2022-domestic/0-general/0-5-buildings-work-services-fittings-equipment-not-requiring-warrant/\" rel=\"noopener\" target=\"_blank\">Building Standards Handbook, section 0.5</a>). Anything with a WC or shower needs one; see <a href=\"/garden-room-with-wc/\">garden rooms with a WC</a>."
     },
     {
-     "h": "Trees",
-     "p": "If a tree near the room is protected by a tree preservation order, or stands in a conservation area, you'll need the council's consent before any work affects it."
+     "h": "Protected trees",
+     "p": "Trees under a preservation order, or in a conservation area, need the council's consent before work that affects them."
     },
     {
-     "h": "How we handle it",
-     "p": "At the site visit we check your address, measure boundaries and confirm heights. If an application or warrant is needed, we prepare the drawings with you. <a href=\"https://www.edinburgh.gov.uk/downloads/file/25397/quick-guide-to-sheds-and-ancillary-buildings\" rel=\"noopener\" target=\"_blank\">City of Edinburgh Council</a> also publishes guidance on what needs permission."
+     "h": "Our part",
+     "p": "Planning is checked before we design anything. Where an application is needed, we prepare it with you. See also <a href=\"https://www.edinburgh.gov.uk/downloads/file/25397/quick-guide-to-sheds-and-ancillary-buildings\" rel=\"noopener\" target=\"_blank\">City of Edinburgh Council's guidance</a>."
     }
    ]
   },
   "faq": [
    {
-    "q": "Do I need planning permission for a garden room in Edinburgh?",
-    "a": "Not usually, if it's behind the house, within the height limits and covers no more than half the garden. Conservation areas, listed buildings and flats are stricter."
+    "q": "Is planning permission needed in Edinburgh?",
+    "a": "Rarely, for a typical room behind the house. Stricter rules apply in conservation areas and for listed buildings and flats."
    },
    {
     "q": "I'm in a conservation area. Do I need planning permission?",
     "a": "Only if the room is over 8m². In Edinburgh's conservation areas, which cover much of Morningside, the Grange, Trinity and Portobello, a garden building up to 8m² can still be permitted development. Anything larger needs an application, and we prepare the drawings with you."
    },
    {
-    "q": "How close to the fence can a garden room be?",
-    "a": "It can go right up to the boundary, but any part within 1m of it must be no more than 2.5m high."
+    "q": "Can it go up against the fence?",
+    "a": "Yes, if the part within 1m of the boundary is 2.5m high or less."
    },
    {
-    "q": "When do I need a building warrant?",
-    "a": "For rooms over 30m², rooms with a toilet, shower or stove, or rooms within 1m of the house that aren't at least 1m from every boundary."
+    "q": "Do I need a building warrant?",
+    "a": "Not for most rooms under 30m² without plumbing or a stove."
    },
    {
-    "q": "Can I sleep in a garden room?",
-    "a": "For the occasional guest, yes. Using it as a separate home needs planning permission."
+    "q": "Can it be a guest room?",
+    "a": "Occasionally. Not a separate home."
    },
    {
-    "q": "Do you handle applications?",
-    "a": "Yes. We prepare drawings and submit any planning application or building warrant with you."
+    "q": "Can you handle the council side?",
+    "a": "Yes, every application and warrant."
    }
   ],
   "cta": {
-   "h": "Not sure where you stand?",
-   "p": "We check the planning position for your address at the free site visit."
+   "h": "",
+   "p": "Send us your postcode and we'll check before we visit."
   }
  },
  {
@@ -817,73 +855,73 @@ export const PAGES: Page[] = [
   "kind": "guide",
   "nav": "Prices",
   "kw": "garden room prices Edinburgh",
-  "title": "Garden Room Prices Edinburgh | What Affects the Cost",
-  "desc": "What a garden room in Edinburgh costs depends on size, glazing, cladding, ground and electrics. What moves the price and what our written quotes include.",
-  "h1": "Garden Room Prices in Edinburgh",
-  "sub": "There's no fixed price list, because no two gardens are the same. This is what decides the figure and what you'll see on our quote.",
   "pic": "deck",
+  "title": "Edinburgh Garden Room Prices | Itemised Written Quotes",
+  "desc": "How we price garden rooms in Edinburgh, from the base to the electrics, with a free site visit and itemised quote.",
+  "sub": "Size, glazing, cladding, ground and power: the five things that decide the price.",
+  "h1": "Edinburgh Garden Room Prices",
   "svc": {
-   "h": "What affects the price",
+   "h": "How we price a room",
    "items": [
     {
      "h": "Size and layout",
      "p": "Larger rooms cost more overall, but the price per m² usually falls. Staying at or under 30m² also avoids a building warrant."
     },
     {
-     "h": "Doors and glazing",
-     "p": "Often the biggest single item after the structure. Bifolds and large panes cost more than French doors and windows."
+     "h": "Doors",
+     "p": "Bifolds and sliders are the premium option; French doors keep the cost down."
     },
     {
-     "h": "Cladding",
-     "p": "Cedar, larch and composite each have a different price and upkeep. Mixing them is common."
+     "h": "Cladding choice",
+     "p": "Composite costs more upfront but needs less upkeep than timber."
     },
     {
      "h": "The base",
-     "p": "Ground screws, a timber frame or concrete. Narrow access, old rubble in the ground and stone walls, all common in Edinburgh, can change what's needed."
+     "p": "Chosen after we've seen the ground. Narrow access, old rubble in the ground and stone walls, all common in Edinburgh, can change what's needed."
     },
     {
-     "h": "Electrics and data",
-     "p": "The longer the cable run from your house, the more trenching. Everything is certified to <a href=\"https://electrical.theiet.org/bs-7671/\" rel=\"noopener\" target=\"_blank\">BS 7671</a>."
+     "h": "Electrics",
+     "p": "Priced on the distance from the house and what goes inside, certified to <a href=\"https://electrical.theiet.org/bs-7671/\" rel=\"noopener\" target=\"_blank\">the regulations</a>."
     },
     {
-     "h": "Extras",
-     "p": "A WC or shower (with a <a href=\"https://www.edinburgh.gov.uk/building-warrants/apply-building-warrant\" rel=\"noopener\" target=\"_blank\">building warrant</a>), a kitchenette, decking or built-in storage. See <a href=\"/garden-room-with-wc/\">garden rooms with a WC</a>."
+     "h": "Upgrades",
+     "p": "A WC and <a href=\"https://www.edinburgh.gov.uk/building-warrants/apply-building-warrant\" rel=\"noopener\" target=\"_blank\">warrant</a>, decking, a sink or storage. See <a href=\"/garden-room-with-wc/\">garden rooms with a WC</a>."
     },
     {
-     "h": "What our quote includes",
-     "p": "Every quote lists the base, structure, insulation, cladding, roof, glazing, electrics, interior and extras, each priced separately. We take a deposit to book the build and order materials, with the balance on completion."
+     "h": "How our quotes work",
+     "p": "Each part of the build is priced separately so you can see where the money goes. Deposit to book, balance on completion."
     }
    ]
   },
   "faq": [
    {
-    "q": "How much does a garden room cost in Edinburgh?",
-    "a": "It depends on size, glazing, cladding, the base and the cable run. We give a written, itemised quote after a free site visit."
+    "q": "Can you give me a rough price?",
+    "a": "We'd rather see the garden first. The visit is free."
    },
    {
-    "q": "Is the site visit free?",
-    "a": "Yes, and so is the written quote. There's no obligation."
+    "q": "Do I pay for the site visit?",
+    "a": "No."
    },
    {
-    "q": "Do you take a deposit?",
-    "a": "Yes, to book the build date and order materials. The balance is due on completion."
+    "q": "Do you need a deposit?",
+    "a": "Yes, to book and order materials."
    },
    {
-    "q": "What's the cheapest way to get a usable room?",
-    "a": "A pod under 8m² keeps the structure, base and paperwork simple while still being fully insulated."
+    "q": "Budget option?",
+    "a": "A pod under 8m²."
    },
    {
-    "q": "Does a toilet add much?",
-    "a": "It adds drainage, a water heater, waterproof finishes and a building warrant, so it's one of the bigger extras."
+    "q": "Does a WC add much?",
+    "a": "Yes, it's a bigger extra."
    },
    {
-    "q": "Are there running costs?",
-    "a": "Mainly heating, which is low because the room is insulated on all six sides."
+    "q": "Will it cost much to run?",
+    "a": "Mostly heating, and not much of that."
    }
   ],
   "cta": {
-   "h": "Get your itemised quote",
-   "p": "We'll visit, measure and send a written quote with every item priced."
+   "h": "",
+   "p": "Book a free visit for an itemised price."
   }
  },
  {
@@ -892,13 +930,13 @@ export const PAGES: Page[] = [
   "kind": "about",
   "nav": "About",
   "kw": "about Edinburgh Garden Room Co.",
-  "title": "About Edinburgh Garden Room Co. | Over 10 Years' Experience",
-  "desc": "Edinburgh Garden Room Co. builds insulated garden rooms across Edinburgh and its suburbs. How we work and what we promise.",
-  "h1": "About Edinburgh Garden Room Co.",
-  "sub": "We've built garden rooms for more than ten years, now for homes across Edinburgh and its suburbs.",
   "pic": "lawn",
+  "title": "About Us | Edinburgh Garden Room Co.",
+  "desc": "Who we are and how we build: insulated garden rooms for homes in Edinburgh and its suburbs, with a 2 year warranty.",
+  "sub": "More than a decade of building garden rooms, now across Edinburgh and its suburbs.",
+  "h1": "About Edinburgh Garden Room Co.",
   "svc": {
-   "h": "Who we are",
+   "h": "What we stand for",
    "items": [
     {
      "h": "Our story",
@@ -909,22 +947,22 @@ export const PAGES: Page[] = [
      "p": "Every room gets a base chosen for the ground, six-sided insulation, a vapour control layer, a breathable membrane, ventilated cladding, a rubber membrane roof and double glazing. A qualified electrician certifies the installation to <a href=\"https://electrical.theiet.org/bs-7671/\" rel=\"noopener\" target=\"_blank\">BS 7671</a>."
     },
     {
-     "h": "How we work with you",
-     "p": "One team from the first visit to handover. You get a free site inspection, a written, itemised quote, the planning and warrant position checked up front, and a build that usually takes under a week."
+     "h": "Start to finish",
+     "p": "We handle the visit, design, paperwork, build and electrics ourselves."
     },
     {
-     "h": "What we promise",
-     "p": "A 2 year warranty on every room, and a structure built to last 40 to 50 years."
+     "h": "Our promise",
+     "p": "A room that lasts decades, backed by a 2 year warranty."
     },
     {
-     "h": "Where we work",
-     "p": "Morningside, Bruntsfield, The Grange, Merchiston, Colinton, Juniper Green, Currie, Balerno, Corstorphine, Murrayfield, Trinity, Inverleith, Blackhall and Davidson's Mains. See our <a href=\"/garden-offices/\">garden offices</a> and <a href=\"/planning-permission-edinburgh/\">planning guide</a>."
+     "h": "Where we build",
+     "p": "Morningside, Bruntsfield, The Grange, Merchiston, Colinton, Juniper Green, Currie, Balerno, Corstorphine, Murrayfield, Trinity, Inverleith, Blackhall and Davidson's Mains. Read about <a href=\"/garden-offices/\">garden offices</a> and <a href=\"/planning-permission-edinburgh/\">planning</a>."
     }
    ]
   },
   "cta": {
-   "h": "Talk to us",
-   "p": "Book a free site inspection and we'll show you what's possible in your garden."
+   "h": "",
+   "p": "Tell us about your garden and we'll come and look."
   }
  },
  {
@@ -933,28 +971,28 @@ export const PAGES: Page[] = [
   "kind": "contact",
   "nav": "Get a quote",
   "kw": "garden room quote Edinburgh",
-  "title": "Get a Garden Room Quote | Free Site Inspection Edinburgh",
-  "desc": "Ask for a free site inspection and written quote for a garden room anywhere in Edinburgh and its suburbs. We reply to every enquiry.",
-  "h1": "Get a Free Garden Room Quote",
-  "sub": "Tell us a little about the garden and what you'd like the room for. We'll arrange a free site inspection.",
   "pic": "deck",
+  "title": "Garden Room Quote Edinburgh | Free, No Obligation",
+  "desc": "Request a free site visit and itemised garden room quote in Edinburgh and its suburbs. Fill in the form and we'll get back to you.",
+  "sub": "Tell us what you have in mind and we'll come and look at the garden.",
+  "h1": "Ask for a Free Quote",
   "svc": {
-   "h": "What happens next",
+   "h": "How it works",
    "items": [
     {
-     "h": "1. We get in touch",
-     "p": "We reply to arrange a time to visit."
+     "h": "1. Reply",
+     "p": "We get back to you to arrange a time."
     },
     {
      "h": "2. Site inspection",
      "p": "We look at access, levels, trees, the cable route and drainage, and check the planning position for your address."
     },
     {
-     "h": "3. Written quote",
-     "p": "You get a layout and an itemised quote. No obligation."
+     "h": "Step three",
+     "p": "You receive a written, itemised quote."
     },
     {
-     "h": "Areas we cover",
+     "h": "Our area",
      "p": "Morningside, Bruntsfield, The Grange, Merchiston, Colinton, Juniper Green, Currie, Balerno, Corstorphine, Murrayfield, Trinity, Inverleith, Blackhall and Davidson's Mains."
     }
    ]

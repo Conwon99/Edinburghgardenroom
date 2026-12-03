@@ -2,7 +2,7 @@
 import { biz, r } from "../../lib/cfg";
 import { SITE } from "../../data/site";
 interface Props { where: string; h?: string; pre?: string; compact?: boolean }
-const { where, h = "Get a free quote", pre = "", compact = false } = Astro.props;
+const { where, h = SITE.ui.formH, pre = "", compact = false } = Astro.props;
 const opts: [string, string[]][] = [
   ["Garden rooms", ["Garden office", "Garden gym", "Garden studio", "Garden pod", "Insulated garden room"]],
   ["With plumbing", ["Garden room with WC", "Garden room with shower"]],
@@ -11,7 +11,7 @@ const opts: [string, string[]][] = [
 ---
 <form class:list={["form js-form", { compact }]} action={biz.form} method="POST" data-where={where}>
   <p class="fh3">{h}</p>
-  <p class="fnote">Tell us a little about the room. We'll be in touch to arrange a free site inspection.</p>
+  <p class="fnote">{SITE.ui.formNote}</p>
   <input type="hidden" name="_subject" value={`Quote request – ${biz.name}`} />
   <input type="hidden" name="site" value={biz.name} />
   <div class="hp" aria-hidden="true"><input name="_gotcha" tabindex="-1" autocomplete="off" /></div>
@@ -27,7 +27,7 @@ const opts: [string, string[]][] = [
     </select>
   </div>
   <div class="f"><label for={`m-${where}`}>Details</label><textarea id={`m-${where}`} name="message" rows={compact ? 3 : 4} placeholder="Rough size, what it's for, where it might go"></textarea></div>
-  <button class="send" type="submit">Request my quote <span aria-hidden="true">↗</span></button>
+  <button class="send" type="submit">{SITE.ui.send} <span aria-hidden="true">↗</span></button>
   <p class="small">We only use your details to reply to you. <a href={r("privacy")}>Privacy policy</a></p>
   <div class="msg ok" role="status">Thanks, that's sent. We'll be in touch soon.</div>
   <div class="msg err" role="alert">Sorry, that didn't send. Please try again.</div>
